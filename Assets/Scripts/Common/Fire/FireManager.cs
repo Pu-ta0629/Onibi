@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Runtime.InteropServices.WindowsRuntime;
-using TMPro;
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// 火に関する管理の窓口（MonoBehaviour）。Inspectorの設定を受け取り、役割ごとのクラスを組み立てて、毎フレームの順番を決める
