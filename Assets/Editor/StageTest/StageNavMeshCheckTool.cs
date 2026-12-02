@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
@@ -41,7 +41,7 @@ public static class StageNavMeshCheckTool
     {
         WalkableGrid grid = stage.WalkableGrid;
 
-        if (set.TryGetAgentTypeId(profile,out int _))
+        if (!set.TryGetAgentTypeId(profile,out int _))
         {
             Debug.Log($"[NavMeshCheck] {profile}: NavMeshなし(通れるマスが0)");
             return;

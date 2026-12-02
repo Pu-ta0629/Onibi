@@ -212,7 +212,7 @@ public sealed class ColliderCanvas : VisualElement
             DrawLine(painter, ToScreen(new Vector2(x, -halfHeight)), ToScreen(new Vector2(x, halfHeight)), i == 0 ? axis : faint, 1f);
         }
 
-        for (var j = -countY; j <= countX; j++)
+        for (var j = -countY; j <= countY; j++)
         {
             var z = j * step;
             DrawLine(painter, ToScreen(new Vector2(-halfWidth, z)), ToScreen(new Vector2(halfWidth, z)), j == 0 ? axis : faint, 1f);

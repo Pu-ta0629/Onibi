@@ -1,9 +1,9 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 
 /// <summary>
-/// Š‚µ‚Ä‚¢‚é‰Î‚ÌF‚ğŠÇ—‚·‚éƒˆ‚ÈC#ƒNƒ‰ƒXiÅ‘å7Fj
-/// ƒ‰ƒWƒAƒ‹ƒƒjƒ…[‚Í‚±‚±‚Ì’†g‚ğŒ©‚Ä€–Ú‚ğì‚é
+/// æ‰€æŒã—ã¦ã„ã‚‹ç«ã®è‰²ã‚’ç®¡ç†ã™ã‚‹ç´”ç²‹ãªC#ã‚¯ãƒ©ã‚¹ï¼ˆæœ€å¤§7è‰²ï¼‰
+/// ãƒ©ã‚¸ã‚¢ãƒ«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã¯ã“ã“ã®ä¸­èº«ã‚’è¦‹ã¦é …ç›®ã‚’ä½œã‚‹
 /// </summary>
 public class FireInventory
 {
@@ -15,20 +15,29 @@ public class FireInventory
 
     #region Initialize
     /// <summary>
-    /// ‰Šú‘•”õiÔE—ÎEÂj‚ğİ’è‚·‚éBInitializeManager‚©‚çˆê“x‚¾‚¯ŒÄ‚Ô
+    /// åˆæœŸè£…å‚™ã‚’è¨­å®šã™ã‚‹ã€‚FireManagerã‹ã‚‰ä¸€åº¦ã ã‘å‘¼ã¶
     /// </summary>
-    public void Initialize()
+    public void Initialize(IReadOnlyList<FireColor> initialColors)
     {
         _ownedColors.Clear();
-        _ownedColors.Add(FireColor.Red);
-        _ownedColors.Add(FireColor.Green);
-        _ownedColors.Add(FireColor.Blue);
+        if (initialColors == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < initialColors.Count; i++)
+        {
+            if (initialColors[i] != FireColor.None && !_ownedColors.Contains(initialColors[i]))
+            {
+                _ownedColors.Add(initialColors[i]);
+            }
+        }
     }
     #endregion
 
     #region Public
     /// <summary>
-    /// ‰Î‚ğŠ‚µ‚Ä‚¢‚é‚©
+    /// ç«ã‚’æ‰€æŒã—ã¦ã„ã‚‹ã‹
     /// </summary>
     public bool Has(FireColor color)
     {
@@ -36,7 +45,7 @@ public class FireInventory
     }
 
     /// <summary>
-    /// ‰Î‚ğŠl“¾‚·‚éB‚·‚Å‚ÉŠ‚µ‚Ä‚¢‚éê‡‚Ífalse‚ğ•Ô‚·
+    /// ç«ã‚’ç²å¾—ã™ã‚‹ã€‚ã™ã§ã«æ‰€æŒã—ã¦ã„ã‚‹å ´åˆã¯falseã‚’è¿”ã™
     /// </summary>
     public bool TryAdd(FireColor color)
     {

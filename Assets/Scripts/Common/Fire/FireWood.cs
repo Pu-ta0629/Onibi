@@ -37,7 +37,7 @@ public class FireWood : MonoBehaviour, IHittable, IHitTarget, IFireTarget
     #region Initialize
     public void Initialize(HitWorld world, ColliderSet colliders, FireColor color, FireKind kind, Vector3 position)
     {
-        if(world == null | colliders == null || color == FireColor.None)
+        if(world == null || colliders == null || color == FireColor.None)
         {
             Debug.Log($"[FireWood] Initialize : Reference is Null!!! ");
             return;
@@ -78,7 +78,7 @@ public class FireWood : MonoBehaviour, IHittable, IHitTarget, IFireTarget
     }
     public void TakeDamage(int damage)
     {
-        if (_isInitialized || isBurned) return;
+        if (!_isInitialized || isBurned) return;
         _health.TakeDamage(damage);
     }
     #endregion

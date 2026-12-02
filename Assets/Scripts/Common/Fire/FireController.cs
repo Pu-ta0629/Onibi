@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// 火1つぶんの窓口（MonoBehaviour）。見た目（ビルボード）・Stateの反映・移動の入口を持つ
@@ -315,6 +317,33 @@ public class FireController : MonoBehaviour
     public bool MoveTo(Vector3 point)
     {
         return _isInitialized && _mover.Follow(point);
+    }
+
+    /// <summary>初期配置用。指定した座標近くのNavMesh上へ配置</summary>
+    public void Teleport(Vector3 point)
+    { 
+        if(_isInitialized)
+        {
+            _mover.Teleport(point);
+        }
+    }
+
+    /// <summary>木霊の量を直接指定する（MorphManagerが、Kind指定の木霊量を反映するときに使う）</summary>
+    public void SetKodamaCount(int count)
+    {
+        _kodama?.Set(count);
+    }
+
+    /// <summary>特殊木霊を直接指定する（Noneで外す）。if you specify kind, use to MorphManaer</summary>
+    public void SetSpecialKodama(SpecialKodamaKind type)
+    {
+        if(_special == type)
+        {
+            return;
+        }
+
+        _special = type;
+        OnSpecialKodamaChanged?.Invoke();
     }
 
     /// <summary>

@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -64,7 +63,7 @@ public class LostChildController : MonoBehaviour, IHittable,IHitTarget
         _hit = new HitDetector(world, this, Faction.LostChild, _data.Colliders);
         _search = new WeightedSearch<IFireTarget>(_hit);
 
-        _mainCamera = mainCamera;
+        _mainCamera = mainCamera == null ? Camera.main : mainCamera;
         _agent = agent;
         _life = new Health(_data.MaxLife);
         _currentLife = _life.current;

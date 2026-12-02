@@ -1,13 +1,13 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ‰Î‚Ìi‰»E‘Ş‰»‚ğŠÇ—‚·‚éƒˆ‚ÈC#ƒNƒ‰ƒX
-/// u¡‚Ì–Ø—ì—Ê‚ÆA‚»‚Ì‰Î‚ª‚Â“Áê–Ø—ì‚ÅA‚È‚ê‚éÅãˆÊ‚ÌŒ`v‚ğ–ˆ‰ñ‹‚ß‚é
-///   –Ø—ì‚ª‘‚¦‚ê‚Îi‰»AŒ¸‚ê‚Î‘Ş‰»‚É‚È‚éi©”š‚Å–Ø—ì‚ª0‚É‚È‚ê‚ÎAí‰Î‚Ü‚Å–ß‚éj
-/// ¡‚ÌŒ`‚Æˆá‚¦‚ÎATypeManager‚Ö‘JˆÚ‚ğ\¿‚·‚éB”F‰Â‚³‚ê‚½‚çAFireController‚ÖV‚µ‚¢FireStateData‚ğ“n‚·iChangeFirej
-/// ”»’è‚Í–ˆƒtƒŒ[ƒ€‚Å‚Í‚È‚­A–Ø—ì—Ê‚ª•Ï‚í‚Á‚½‚Æ‚«‚ÆA“Áê–Ø—ì‚ğæ“¾‚µ‚½‚Æ‚«‚¾‚¯iŸ‚ÌTick‚Å‚Ü‚Æ‚ß‚Äs‚¤j
+/// ç«ã®é€²åŒ–ãƒ»é€€åŒ–ã‚’ç®¡ç†ã™ã‚‹ç´”ç²‹ãªC#ã‚¯ãƒ©ã‚¹
+/// ã€Œä»Šã®æœ¨éœŠé‡ã¨ã€ãã®ç«ãŒæŒã¤ç‰¹æ®Šæœ¨éœŠã§ã€ãªã‚Œã‚‹æœ€ä¸Šä½ã®å½¢ã€ã‚’æ¯å›æ±‚ã‚ã‚‹
+///   æœ¨éœŠãŒå¢—ãˆã‚Œã°é€²åŒ–ã€æ¸›ã‚Œã°é€€åŒ–ã«ãªã‚‹ï¼ˆè‡ªçˆ†ã§æœ¨éœŠãŒ0ã«ãªã‚Œã°ã€ç¨®ç«ã¾ã§æˆ»ã‚‹ï¼‰
+/// ä»Šã®å½¢ã¨é•ãˆã°ã€TypeManagerã¸é·ç§»ã‚’ç”³è«‹ã™ã‚‹ã€‚èªå¯ã•ã‚ŒãŸã‚‰ã€FireControllerã¸æ–°ã—ã„FireStateDataã‚’æ¸¡ã™ï¼ˆChangeFireï¼‰
+/// åˆ¤å®šã¯æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã§ã¯ãªãã€æœ¨éœŠé‡ãŒå¤‰ã‚ã£ãŸã¨ãã¨ã€ç‰¹æ®Šæœ¨éœŠã‚’å–å¾—ã—ãŸã¨ãã ã‘ï¼ˆæ¬¡ã®Tickã§ã¾ã¨ã‚ã¦è¡Œã†ï¼‰
 /// </summary>
 public class MorphManager : IDisposable
 {
@@ -15,7 +15,7 @@ public class MorphManager : IDisposable
     private readonly FireRegistry _registry;
     private readonly FireStateCatalog _catalog;
 
-    private bool _dirty = true;   //ŠJn‚Ì–Ø—ì—Ê‚Å‚à”»’è‚·‚é
+    private bool _dirty = true;   //é–‹å§‹æ™‚ã®æœ¨éœŠé‡ã§ã‚‚åˆ¤å®šã™ã‚‹
 
     public MorphManager(TypeManager typeManager, FireRegistry registry, FireStateCatalog catalog)
     {
@@ -23,12 +23,12 @@ public class MorphManager : IDisposable
         _registry = registry;
         _catalog = catalog;
 
-        _registry.OnKodamaChanged += MarkDirty;          //–Ø—ì‚Í‰Î‚²‚Æ‚É‚ÂB‚Ç‚ê‚©‚Ì‰Î‚Ì–Ø—ì‚ª•Ï‚í‚Á‚½‚çÄ”»’è‚·‚é
-        _registry.OnSpecialKodamaChanged += MarkDirty;   //“Áê–Ø—ì‚ª•Ï‚í‚Á‚½‚çiInspector‚Å‚Ì•ÏX‚ğŠÜ‚ŞjÄ”»’è‚·‚é
+        _registry.OnKodamaChanged += MarkDirty;          //æœ¨éœŠã¯ç«ã”ã¨ã«æŒã¤ã€‚ã©ã‚Œã‹ã®ç«ã®æœ¨éœŠãŒå¤‰ã‚ã£ãŸã‚‰å†åˆ¤å®šã™ã‚‹
+        _registry.OnSpecialKodamaChanged += MarkDirty;   //ç‰¹æ®Šæœ¨éœŠãŒå¤‰ã‚ã£ãŸã‚‰ï¼ˆInspectorã§ã®å¤‰æ›´ã‚’å«ã‚€ï¼‰å†åˆ¤å®šã™ã‚‹
     }
 
     #region Public
-    /// <summary>–ˆƒtƒŒ[ƒ€ŒÄ‚ÔBÄ”»’è‚ª•K—v‚È‚Æ‚«‚¾‚¯A‘S‚Ä‚Ì‰Î‚ğ”»’è‚·‚é</summary>
+    /// <summary>æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã¶ã€‚å†åˆ¤å®šãŒå¿…è¦ãªã¨ãã ã‘ã€å…¨ã¦ã®ç«ã‚’åˆ¤å®šã™ã‚‹</summary>
     public void Tick()
     {
         if (!_dirty)
@@ -43,13 +43,13 @@ public class MorphManager : IDisposable
         }
     }
 
-    /// <summary>Ÿ‚ÌTick‚ÅA‘S‚Ä‚Ì‰Î‚ğ”»’è‚µ’¼‚·i“Áê–Ø—ì‚Ìæ“¾E‰Î‚ÌŠl“¾‚Ì‚Æ‚«‚ÉŒÄ‚Ôj</summary>
+    /// <summary>æ¬¡ã®Tickã§ã€å…¨ã¦ã®ç«ã‚’åˆ¤å®šã—ç›´ã™ï¼ˆç‰¹æ®Šæœ¨éœŠã®å–å¾—ãƒ»ç«ã®ç²å¾—ã®ã¨ãã«å‘¼ã¶ï¼‰</summary>
     public void MarkDirty()
     {
         _dirty = true;
     }
 
-    /// <summary>‰Î1‚Â‚Ìi‰»E‘Ş‰»‚ğ‚·B–Ø—ì—Ê‚É‡‚í‚¹‚ÄA—‚¿’…‚­Œ`‚Ü‚Å˜A‘±‚Åi‚Ş</summary>
+    /// <summary>ç«1ã¤ã®é€²åŒ–ãƒ»é€€åŒ–ã‚’è©¦ã™ã€‚æœ¨éœŠé‡ã«åˆã‚ã›ã¦ã€è½ã¡ç€ãå½¢ã¾ã§é€£ç¶šã§é€²ã‚€</summary>
     public bool TryMorph(FireColor color)
     {
         bool morphed = false;
@@ -66,6 +66,38 @@ public class MorphManager : IDisposable
         _registry.OnKodamaChanged -= MarkDirty;
         _registry.OnSpecialKodamaChanged -= MarkDirty;
     }
+
+    /// <summary>
+    /// å½¢ã‚’ç›´æ¥æŒ‡å®šã™ã‚‹ï¼ˆç„šãæœ¨ã‹ã‚‰ç«ã‚’ç²å¾—ã—ãŸã¨ããƒ»Inspectorã§ã®ãƒ‡ãƒãƒƒã‚°ç”¨ï¼‰
+    /// ãã®å½¢ã«ãªã‚‹æœ¨éœŠé‡ã¨ç‰¹æ®Šæœ¨éœŠã«åˆã‚ã›ã¦ã‹ã‚‰ã€é€²åŒ–ãƒ»é€€åŒ–ã‚’åˆ¤å®šã™ã‚‹
+    /// ä¾‹: Nobi(æœ¨éœŠ100) â†’ Kagaribi ã‚’æŒ‡å®šã™ã‚‹ã¨ã€æœ¨éœŠé‡ãŒKagaribiã®å¿…è¦é‡ã«ãªã‚‹
+    /// </summary>
+    public bool TrySetKind(FireColor color, FireKind kind)
+    {
+        if (!_registry.TryGet(color, out FireController fire))
+        {
+            return false;
+        }
+
+        if (!_catalog.TryGet(kind, out FireStateData data))
+        {
+            Debug.LogWarning($"[MorphManager] TrySetKind : {kind} is not in FireStateCatalog. color = {color}");
+            return false;
+        }
+
+        //ç‰¹æ®Šãªå½¢ã¯å¯¾å¿œã™ã‚‹ç‰¹æ®Šæœ¨éœŠãŒå¿…è¦ã€‚é€šå¸¸ã®å½¢ã¯ç‰¹æ®Šæœ¨éœŠã‚’å¤–ã™ï¼ˆæ®‹ã™ã¨ã€ResolveãŒç‰¹æ®Šãªå½¢ã‚’å„ªå…ˆã—ã¦æˆ»ã—ã¦ã—ã¾ã†ãŸã‚ï¼‰
+        fire.SetSpecialKodama(data.RequiredSpecial);
+        fire.SetKodamaCount(data.KodamaCount);
+        TryMorph(color);
+
+        if (_typeManager.GetFireState(color).Kind != kind)
+        {
+            Debug.LogWarning($"[MorphManager] TrySetKind : could not become {kind}. color = {color}. Check KodamaCount / RequiredSpecial of the FireStateData");
+            return false;
+        }
+
+        return true;
+    }
     #endregion
 
     #region Private
@@ -77,26 +109,26 @@ public class MorphManager : IDisposable
         }
 
         FireState state = _typeManager.GetFireState(color);
-        FireStateData target = Resolve(fire.Kodama != null ? fire.Kodama.count : 0, fire.SpecialKodama);   //‚±‚Ì‰Î‚ª‚Â–Ø—ì—ÊE“Áê–Ø—ì‚Å”»’è‚·‚é
+        FireStateData target = Resolve(fire.Kodama != null ? fire.Kodama.count : 0, fire.SpecialKodama);   //ã“ã®ç«ãŒæŒã¤æœ¨éœŠé‡ãƒ»ç‰¹æ®Šæœ¨éœŠã§åˆ¤å®šã™ã‚‹
         if (target == null || target.FireKind == state.Kind)
         {
             return false;
         }
 
-        //TypeManager‚ª‘JˆÚ‰Â”\‚©‚ğ”»’è‚µ‚ÄA‹–‰Â‚µ‚½‚Æ‚«‚¾‚¯State‚ª•Ï‚í‚é
+        //TypeManagerãŒé·ç§»å¯èƒ½ã‹ã‚’åˆ¤å®šã—ã¦ã€è¨±å¯ã—ãŸã¨ãã ã‘StateãŒå¤‰ã‚ã‚‹
         if (!_typeManager.TryMorph(color, target.FireKind, fire.SpecialKodama))
         {
             return false;
         }
 
-        //”F‰Â‚³‚ê‚½‚çA‰Î‚Ìƒf[ƒ^‚ÆŒ©‚½–Ú‚ğ“ü‚ê‘Ö‚¦‚é
+        //èªå¯ã•ã‚ŒãŸã‚‰ã€ç«ã®ãƒ‡ãƒ¼ã‚¿ã¨è¦‹ãŸç›®ã‚’å…¥ã‚Œæ›¿ãˆã‚‹
         fire.ChangeData(target);
         _typeManager.ChangeBrightness(color, target.InitialBrightness);
         Debug.Log($"[MorphManager] ChangeFire : {color} {state.Kind} -> {target.FireKind}");
         return true;
     }
 
-    //¡‚Ì–Ø—ì—Ê‚Æ“Áê–Ø—ì‚ÅA‚È‚ê‚éÅãˆÊ‚ÌŒ`‚ğ•Ô‚·B“Áê‚ÈŒ`‚ğ—Dæ‚µA“¯‚¶‚È‚ç•K—v‚È–Ø—ì—Ê‚ª‘½‚¢•û
+    //ä»Šã®æœ¨éœŠé‡ã¨ç‰¹æ®Šæœ¨éœŠã§ã€ãªã‚Œã‚‹æœ€ä¸Šä½ã®å½¢ã‚’è¿”ã™ã€‚ç‰¹æ®Šãªå½¢ã‚’å„ªå…ˆã—ã€åŒã˜ãªã‚‰å¿…è¦ãªæœ¨éœŠé‡ãŒå¤šã„æ–¹
     private FireStateData Resolve(int kodamaCount, SpecialKodamaKind special)
     {
         FireStateData best = null;
