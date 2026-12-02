@@ -1,41 +1,43 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 /// <summary>
-/// ‰Î1‚Â‚Ô‚ñ‚Ì‘‹ŒûiMonoBehaviourjBŒ©‚½–Úiƒrƒ‹ƒ{[ƒhjEState‚Ì”½‰fEˆÚ“®‚Ì“üŒû‚ğ‚Â
-/// Inspector‚Å‚Â‚Ì‚ÍuF(_color)v‚ÆuFireStateData(_data)vAƒV[ƒ“QÆ(_spriteELight)‚¾‚¯B
-/// ˆÚ“®‘¬“xEü‰ñE–¾‚é‚³EEffectEƒRƒ‰ƒCƒ_[‚È‚Ç‚Ìî•ñ‚ÍA‘S‚ÄFireStateData‚©‚ç“Ç‚Ş
-/// i‰»E‘Ş‰»‚Ì‚Æ‚«‚ÍAMorphManager‚ªChangeData‚Å_data‚ğ“ü‚ê‘Ö‚¦‚éiF‚Í•Ï‚í‚ç‚È‚¢j
-/// ’†g‚Í–ğŠ„‚²‚Æ‚ÌƒNƒ‰ƒX‚É”C‚¹‚é
-///   EˆÚ“®  Moveri‹¤’Êj
-///   Eü‰ñ‚ÌŒvZ  FireOrbit
-///   E“ËiUŒ‚iõ“GE–Ø—ìEƒN[ƒ‹ƒ^ƒCƒ€j  FireDashAttack
-///   EEffect  FireEffectPlayer
-///   EState‚Ì•Û‚Æ•ÏX  TypeManageri‚±‚±‚Í’Ê’m‚³‚ê‚½Œ‹‰Ê‚ğó‚¯æ‚é‚¾‚¯‚ÅAState‚ğ©•ª‚Å‚ÍŒˆ‚ß‚È‚¢j
-/// “Áê–Ø—ì‚¾‚¯‚ÍA‰Î‚²‚Æ‚Éí—Ş‚ªˆá‚¢Ai‰»‚Ìƒ^ƒCƒ~ƒ“ƒO‚à‰Î‚²‚Æ‚Éˆá‚¤‚Ì‚ÅA‚±‚Ì‰Î‚ª‚Â
-/// ‘I‘ğ’†‚Å‚àŒÅ’è’†‚Å‚à‚È‚¢‰Î‚ÍA–Àq‚Ìü‚è‚ğ‰~Œ`‚É‰ñ‚èAUŒ‚‘ÎÛ‚ğŒ©‚Â‚¯‚½‚ç“Ëi‚·‚éBHP‚Í‚½‚È‚¢
-/// –¾‚é‚³‚ÌƒŒƒxƒ‹‚ğÀÛ‚ÌŒõ‚É•Ï‚¦‚é‚Ì‚ÍLightManager
+/// ç«1ã¤ã¶ã‚“ã®çª“å£ï¼ˆMonoBehaviourï¼‰ã€‚è¦‹ãŸç›®ï¼ˆãƒ“ãƒ«ãƒœãƒ¼ãƒ‰ï¼‰ãƒ»Stateã®åæ˜ ãƒ»ç§»å‹•ã®å…¥å£ã‚’æŒã¤
+/// Inspectorã§æŒã¤ã®ã¯ã€Œè‰²(_color)ã€ã¨ã€ŒFireStateData(_data)ã€ã€ã‚·ãƒ¼ãƒ³å‚ç…§(_spriteãƒ»Light)ã ã‘ã€‚
+/// ç§»å‹•é€Ÿåº¦ãƒ»å‘¨å›ãƒ»æ˜ã‚‹ã•ãƒ»Effectãƒ»ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ãªã©ã®æƒ…å ±ã¯ã€å…¨ã¦FireStateDataã‹ã‚‰èª­ã‚€
+/// é€²åŒ–ãƒ»é€€åŒ–ã®ã¨ãã¯ã€MorphManagerãŒChangeDataã§_dataã‚’å…¥ã‚Œæ›¿ãˆã‚‹ï¼ˆè‰²ã¯å¤‰ã‚ã‚‰ãªã„ï¼‰
+/// ä¸­èº«ã¯å½¹å‰²ã”ã¨ã®ã‚¯ãƒ©ã‚¹ã«ä»»ã›ã‚‹
+///   ãƒ»ç§»å‹• ï¼ Moverï¼ˆå…±é€šï¼‰
+///   ãƒ»å‘¨å›ã®è¨ˆç®— ï¼ FireOrbit
+///   ãƒ»çªé€²æ”»æ’ƒï¼ˆç´¢æ•µãƒ»æœ¨éœŠãƒ»ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ï¼‰ ï¼ FireDashAttack
+///   ãƒ»Effect ï¼ FireEffectPlayer
+///   ãƒ»Stateã®ä¿æŒã¨å¤‰æ›´ ï¼ TypeManagerï¼ˆã“ã“ã¯é€šçŸ¥ã•ã‚ŒãŸçµæœã‚’å—ã‘å–ã‚‹ã ã‘ã§ã€Stateã‚’è‡ªåˆ†ã§ã¯æ±ºã‚ãªã„ï¼‰
+/// ç‰¹æ®Šæœ¨éœŠã ã‘ã¯ã€ç«ã”ã¨ã«ç¨®é¡ãŒé•ã„ã€é€²åŒ–ã®ã‚¿ã‚¤ãƒŸãƒ³ã‚°ã‚‚ç«ã”ã¨ã«é•ã†ã®ã§ã€ã“ã®ç«ãŒæŒã¤
+/// é¸æŠä¸­ã§ã‚‚å›ºå®šä¸­ã§ã‚‚ãªã„ç«ã¯ã€è¿·å­ã®å‘¨ã‚Šã‚’å††å½¢ã«å›ã‚Šã€æ”»æ’ƒå¯¾è±¡ã‚’è¦‹ã¤ã‘ãŸã‚‰çªé€²ã™ã‚‹ã€‚HPã¯æŒãŸãªã„
+/// æ˜ã‚‹ã•ã®ãƒ¬ãƒ™ãƒ«ã‚’å®Ÿéš›ã®å…‰ã«å¤‰ãˆã‚‹ã®ã¯LightManager
 /// </summary>
 public class FireController : MonoBehaviour
 {
-    private const int MaxFireCount = 7;   //‰Î‚ÌÅ‘å”iü‰ñ‚Ì‰ŠúŠp“x‚ğ‚¸‚ç‚·‚Ì‚Ég‚¤j
+    private const int MaxFireCount = 7;   //ç«ã®æœ€å¤§æ•°ï¼ˆå‘¨å›ã®åˆæœŸè§’åº¦ã‚’ãšã‚‰ã™ã®ã«ä½¿ã†ï¼‰
 
     #region Fields
     [Header("FireConfig")]
-    [Tooltip("‚±‚Ì‰Î‚ÌFBFireManager‚ÌŠƒŠƒXƒgEƒ‰ƒWƒAƒ‹‚Æ‘Î‰‚·‚éiNone == NULLjBEditor‚ÅŒÅ’è")]
+    [Tooltip("ã“ã®ç«ã®è‰²ã€‚FireManagerã®æ‰€æŒãƒªã‚¹ãƒˆãƒ»ãƒ©ã‚¸ã‚¢ãƒ«ã¨å¯¾å¿œã™ã‚‹ï¼ˆNone == NULLï¼‰ã€‚Editorã§å›ºå®š")]
     [SerializeField] private FireColor _color;
     [SerializeField] private GameObject _sprite;
 
     [Header("Combat")]
-    [Tooltip("‚±‚Ì‰Î‚ÌÅ‰‚Ìƒ}ƒXƒ^[ƒf[ƒ^ií‰ÎjBˆÈ~‚Ìi‰»E‘Ş‰»‚Å‚ÍAMorphManager‚ª“ü‚ê‘Ö‚¦‚é")]
+    [Tooltip("ã“ã®ç«ã®æœ€åˆã®ãƒã‚¹ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ï¼ˆç¨®ç«ï¼‰ã€‚ä»¥é™ã®é€²åŒ–ãƒ»é€€åŒ–ã§ã¯ã€MorphManagerãŒå…¥ã‚Œæ›¿ãˆã‚‹")]
     [SerializeField] private FireStateData _data;
 
     [Header("Light")]
-    [Tooltip("–¾‚é‚³”»’è{Œ©‚½–Ú—p‚ÌSpotLightBCullingMaskƒR[ƒh‚ÅGround‚Ì‚İ‚É‚·‚éB–Àq—p‚ÌPointLightB–¢İ’è‚È‚ç©“®‚Åì‚é")]
+    [Tooltip("æ˜ã‚‹ã•åˆ¤å®šï¼‹è¦‹ãŸç›®ç”¨ã®SpotLightã€‚CullingMaskã‚³ãƒ¼ãƒ‰ã§Groundã®ã¿ã«ã™ã‚‹ã€‚è¿·å­ç”¨ã®PointLightã€‚æœªè¨­å®šãªã‚‰è‡ªå‹•ã§ä½œã‚‹")]
     [SerializeField] private Light _spotLight;
-    [Tooltip("–Àq—p‚ÌPointLightB–¢İ’è‚È‚ç©“®‚Åì‚é")]
+    [Tooltip("è¿·å­ç”¨ã®PointLightã€‚æœªè¨­å®šãªã‚‰è‡ªå‹•ã§ä½œã‚‹")]
     [SerializeField] private Light _pointLight;
 
     private NavMeshAgent _agent;
@@ -47,18 +49,18 @@ public class FireController : MonoBehaviour
 
     private FireState _state;
     private FireAIPermission _aiPermission;
-    private SpecialKodamaKind _special = SpecialKodamaKind.None;   //‚±‚Ì‰Î‚ª‚Â“Áê–Ø—ì
-    private KodamaStock _kodama;   //‚±‚Ì‰Î‚ª‚Â–Ø—ì‚ÌŠ—Êi‰Î‚²‚Æ‚É•ÊB“Ëi‚ÌÁ”ï‚àAi‰»E‘Ş‰»‚Ì”»’è‚àA‚±‚Ì—Ê‚Ås‚¤j
+    private SpecialKodamaKind _special = SpecialKodamaKind.None;   //ã“ã®ç«ãŒæŒã¤ç‰¹æ®Šæœ¨éœŠ
+    private KodamaStock _kodama;   //ã“ã®ç«ãŒæŒã¤æœ¨éœŠã®æ‰€æŒé‡ï¼ˆç«ã”ã¨ã«åˆ¥ã€‚çªé€²ã®æ¶ˆè²»ã‚‚ã€é€²åŒ–ãƒ»é€€åŒ–ã®åˆ¤å®šã‚‚ã€ã“ã®é‡ã§è¡Œã†ï¼‰
 
     private bool _isInitialized;
 
 #if UNITY_EDITOR
-    //Inspector‚ÅŒ©‚é‚½‚ß‚¾‚¯‚Ì•\¦iÀs’†‚É–ˆƒtƒŒ[ƒ€ã‘‚«‚³‚ê‚éB‚±‚±‚ğ‘‚«Š·‚¦‚Ä‚à‰Î‚É‚Í”½‰f‚³‚ê‚È‚¢j
-    [Header("Debug (•\¦ê—pEÀs’†‚ÉXV)")]
+    //Inspectorã§è¦‹ã‚‹ãŸã‚ã ã‘ã®è¡¨ç¤ºï¼ˆå®Ÿè¡Œä¸­ã«æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ä¸Šæ›¸ãã•ã‚Œã‚‹ã€‚ã“ã“ã‚’æ›¸ãæ›ãˆã¦ã‚‚ç«ã«ã¯åæ˜ ã•ã‚Œãªã„ï¼‰
+    [Header("Debug (è¡¨ç¤ºå°‚ç”¨ãƒ»å®Ÿè¡Œä¸­ã«æ›´æ–°)")]
     [SerializeField] private FireKind _debugKind;
     [SerializeField] private int _debugKodamaCount;
     [SerializeField] private SpecialKodamaKind _debugSpecialKodama;
-    private int _shownKodama;                  //ÅŒã‚É•\¦‚µ‚½’li‚±‚ê‚Æˆá‚¦‚ÎAInspector‚Å‘‚«Š·‚¦‚ç‚ê‚½‚Æ”»’f‚·‚éj
+    private int _shownKodama;                  //æœ€å¾Œã«è¡¨ç¤ºã—ãŸå€¤ï¼ˆã“ã‚Œã¨é•ãˆã°ã€Inspectorã§æ›¸ãæ›ãˆã‚‰ã‚ŒãŸã¨åˆ¤æ–­ã™ã‚‹ï¼‰
     private SpecialKodamaKind _shownSpecial;
 #endif
     #endregion
@@ -69,22 +71,22 @@ public class FireController : MonoBehaviour
     public FireAIPermission AIPermission => _aiPermission;
     public FireBrightness Brightness => _state.Brightness;
 
-    /// <summary>¡‚Ìƒ}ƒXƒ^[ƒf[ƒ^ii‰»E‘Ş‰»‚Å“ü‚ê‘Ö‚í‚éj</summary>
+    /// <summary>ä»Šã®ãƒã‚¹ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ï¼ˆé€²åŒ–ãƒ»é€€åŒ–ã§å…¥ã‚Œæ›¿ã‚ã‚‹ï¼‰</summary>
     public FireStateData Data => _data;
 
-    /// <summary>Å‰‚Ì–¾‚é‚³ƒŒƒxƒ‹i¡‚Ìƒf[ƒ^‚Ì‚à‚Ìj</summary>
+    /// <summary>æœ€åˆã®æ˜ã‚‹ã•ãƒ¬ãƒ™ãƒ«ï¼ˆä»Šã®ãƒ‡ãƒ¼ã‚¿ã®ã‚‚ã®ï¼‰</summary>
     public FireBrightness initialBrightness => _data != null ? _data.InitialBrightness : FireBrightness.Level2;
 
-    /// <summary>‚±‚Ì‰Î‚ª‚Á‚Ä‚¢‚é“Áê–Ø—ìiNormal = –¢æ“¾j</summary>
+    /// <summary>ã“ã®ç«ãŒæŒã£ã¦ã„ã‚‹ç‰¹æ®Šæœ¨éœŠï¼ˆNormal = æœªå–å¾—ï¼‰</summary>
     public SpecialKodamaKind SpecialKodama => _special;
 
-    /// <summary>“Áê–Ø—ì‚ğæ‚ê‚é‚©B‚·‚Å‚É‚Á‚Ä‚¢‚ê‚ÎA_Ğ‚ÅƒCƒ“ƒ^ƒ‰ƒNƒg‚Å‚«‚¸AE‚¦‚È‚¢</summary>
+    /// <summary>ç‰¹æ®Šæœ¨éœŠã‚’å–ã‚Œã‚‹ã‹ã€‚ã™ã§ã«æŒã£ã¦ã„ã‚Œã°ã€ç¥ç¤¾ã§ã‚¤ãƒ³ã‚¿ãƒ©ã‚¯ãƒˆã§ããšã€æ‹¾ãˆãªã„</summary>
     public bool CanAcquireSpecialKodama => _special == SpecialKodamaKind.None;
 
-    /// <summary>‚±‚Ì‰Î‚ª‚Â–Ø—ìi‰Î‚²‚Æ‚É•ÊBInitializeCombat‚Ì‘O‚Ínullj</summary>
+    /// <summary>ã“ã®ç«ãŒæŒã¤æœ¨éœŠï¼ˆç«ã”ã¨ã«åˆ¥ã€‚InitializeCombatã®å‰ã¯nullï¼‰</summary>
     public KodamaStock Kodama => _kodama;
 
-    /// <summary>‚±‚Ì‰Î‚Ì“Áê–Ø—ì‚ª•Ï‚í‚Á‚½‚Æ‚«‚É’Ê’m‚·‚éiFireRegistry¨MorphManager‚ªAi‰»E‘Ş‰»‚ÌÄ”»’è‚Ég‚¤j</summary>
+    /// <summary>ã“ã®ç«ã®ç‰¹æ®Šæœ¨éœŠãŒå¤‰ã‚ã£ãŸã¨ãã«é€šçŸ¥ã™ã‚‹ï¼ˆFireRegistryâ†’MorphManagerãŒã€é€²åŒ–ãƒ»é€€åŒ–ã®å†åˆ¤å®šã«ä½¿ã†ï¼‰</summary>
     public event Action OnSpecialKodamaChanged;
 
     public Light SpotLight => _spotLight;
@@ -93,7 +95,7 @@ public class FireController : MonoBehaviour
 
     #region Initialize
     /// <summary>
-    /// FireRegistry‚©‚çŒÄ‚ÔBƒJƒƒ‰‚ÍInitializeManager‚ª‚Â‚Ì‚ÅAFireManagerŒo—R‚Åó‚¯æ‚é
+    /// FireRegistryã‹ã‚‰å‘¼ã¶ã€‚ã‚«ãƒ¡ãƒ©ã¯InitializeManagerãŒæŒã¤ã®ã§ã€FireManagerçµŒç”±ã§å—ã‘å–ã‚‹
     /// </summary>
     public void Initialize(Camera mainCamera)
     {
@@ -106,14 +108,14 @@ public class FireController : MonoBehaviour
         }
 
         _mover = new Mover(_agent, _data.MoveSpeed, _data.GroundMask, _data.NavMeshSampleDistance, _data.DestinationUpdateDistance, FireStateData.Fire, _data.FollowSpeed);
-        _agent.updateRotation = false;   //Œü‚«‚Íƒrƒ‹ƒ{[ƒh‚ÅŒˆ‚ß‚é‚Ì‚ÅAAgent‚Ì‰ñ“]‚ÍØ‚é
-        _orbit = new FireOrbit((int)_color * 360f / MaxFireCount);   //‰Î‚²‚Æ‚ÉŠp“x‚ğ‚¸‚ç‚µ‚Äd‚È‚ç‚È‚¢‚æ‚¤‚É‚·‚é
+        _agent.updateRotation = false;   //å‘ãã¯ãƒ“ãƒ«ãƒœãƒ¼ãƒ‰ã§æ±ºã‚ã‚‹ã®ã§ã€Agentã®å›è»¢ã¯åˆ‡ã‚‹
+        _orbit = new FireOrbit((int)_color * 360f / MaxFireCount);   //ç«ã”ã¨ã«è§’åº¦ã‚’ãšã‚‰ã—ã¦é‡ãªã‚‰ãªã„ã‚ˆã†ã«ã™ã‚‹
         _isInitialized = true;
     }
 
     /// <summary>
-    /// Initialize‚ÌŒã‚ÉAFireRegistry‚©‚çŒÄ‚ÔBí“¬i“–‚½‚è”»’èEõ“GE“Ëij‚Ì€”õ‚ğ‚·‚é
-    /// world: ‘Sˆõ‚Å‹¤—L‚·‚éHitWorld / lostChild: õ“GŒ‹‰Ê‚ğØ‚è‚é–Àq / initialKodama: ‚±‚Ì‰Î‚ªÅ‰‚É‚Â–Ø—ì‚Ì—Êi–Ø—ì‚Í‚±‚Ì‰Î‚¾‚¯‚Ì‚à‚Ìj
+    /// Initializeã®å¾Œã«ã€FireRegistryã‹ã‚‰å‘¼ã¶ã€‚æˆ¦é—˜ï¼ˆå½“ãŸã‚Šåˆ¤å®šãƒ»ç´¢æ•µãƒ»çªé€²ï¼‰ã®æº–å‚™ã‚’ã™ã‚‹
+    /// world: å…¨å“¡ã§å…±æœ‰ã™ã‚‹HitWorld / lostChild: ç´¢æ•µçµæœã‚’å€Ÿã‚Šã‚‹è¿·å­ / initialKodama: ã“ã®ç«ãŒæœ€åˆã«æŒã¤æœ¨éœŠã®é‡ï¼ˆæœ¨éœŠã¯ã“ã®ç«ã ã‘ã®ã‚‚ã®ï¼‰
     /// </summary>
     public void InitializeCombat(HitWorld world, LostChildController lostChild, int initialKodama)
     {
@@ -125,7 +127,7 @@ public class FireController : MonoBehaviour
 
         _kodama = new KodamaStock(initialKodama);
 #if UNITY_EDITOR
-        //‘O‰ñ‚ÌÄ¶‚Åc‚Á‚½•\¦’l‚ğA•ÏX‚ÆŒë”F‚µ‚È‚¢‚æ‚¤A¡‚Ì’l‚Å‰Šú‰»‚·‚é
+        //å‰å›ã®å†ç”Ÿã§æ®‹ã£ãŸè¡¨ç¤ºå€¤ã‚’ã€å¤‰æ›´ã¨èª¤èªã—ãªã„ã‚ˆã†ã€ä»Šã®å€¤ã§åˆæœŸåŒ–ã™ã‚‹
         _debugKodamaCount = _shownKodama = _kodama.count;
         _debugSpecialKodama = _shownSpecial = _special;
 #endif
@@ -133,7 +135,7 @@ public class FireController : MonoBehaviour
     }
 
     /// <summary>
-    /// Initialize‚ÌŒã‚ÉAFireRegistry‚©‚çŒÄ‚ÔB¡‚Ìƒf[ƒ^‚ÌEffect‚ğA‰Î‚ÌF‚Å’…F‚µ‚Äo‚·
+    /// Initializeã®å¾Œã«ã€FireRegistryã‹ã‚‰å‘¼ã¶ã€‚ä»Šã®ãƒ‡ãƒ¼ã‚¿ã®Effectã‚’ã€ç«ã®è‰²ã§ç€è‰²ã—ã¦å‡ºã™
     /// </summary>
     public void InitializeEffect(FireEffectCatalog catalog)
     {
@@ -147,7 +149,7 @@ public class FireController : MonoBehaviour
         _effect.Apply(_data);
     }
 
-    //Initialize‚É•K—v‚ÈQÆ‚ª‘µ‚Á‚Ä‚¢‚é‚©Šm”F‚·‚éB‘«‚è‚È‚¯‚ê‚ÎƒGƒ‰[‚ğo‚µ‚Äfalse
+    //Initializeã«å¿…è¦ãªå‚ç…§ãŒæƒã£ã¦ã„ã‚‹ã‹ç¢ºèªã™ã‚‹ã€‚è¶³ã‚Šãªã‘ã‚Œã°ã‚¨ãƒ©ãƒ¼ã‚’å‡ºã—ã¦false
     private bool NullChecker()
     {
         bool isValid = true;
@@ -181,7 +183,7 @@ public class FireController : MonoBehaviour
     #endregion
 
     #region UnityLifeCycle
-    //ƒJƒƒ‰‚ª“®‚¢‚½Œã‚ÉŒü‚«‚ğ‡‚í‚¹‚é‚½‚ßALateUpdate‚Ås‚¤
+    //ã‚«ãƒ¡ãƒ©ãŒå‹•ã„ãŸå¾Œã«å‘ãã‚’åˆã‚ã›ã‚‹ãŸã‚ã€LateUpdateã§è¡Œã†
     private void LateUpdate()
     {
         if (!_isInitialized)
@@ -189,7 +191,7 @@ public class FireController : MonoBehaviour
             return;
         }
 
-        //ƒJƒƒ‰‚ÆŠ®‘S‚É“¯‚¶Œü‚«‚É‚»‚ë‚¦AƒXƒvƒ‰ƒCƒg‚ªƒJƒƒ‰‚É³‘Î‚·‚é‚æ‚¤‚É‚·‚é
+        //ã‚«ãƒ¡ãƒ©ã¨å®Œå…¨ã«åŒã˜å‘ãã«ãã‚ãˆã€ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆãŒã‚«ãƒ¡ãƒ©ã«æ­£å¯¾ã™ã‚‹ã‚ˆã†ã«ã™ã‚‹
         _sprite.transform.rotation = _billboardCamera.transform.rotation;
     }
 
@@ -201,8 +203,8 @@ public class FireController : MonoBehaviour
 
     #region Public
     /// <summary>
-    /// –ˆƒtƒŒ[ƒ€Aü‰ñ‚Ì’†Si–Àq‚ÌÀ•Wj‚ğ“n‚·BˆÚ“®‚ª‹–‰Â‚³‚ê‚Ä‚¢‚ê‚ÎA’†S‚Ìü‚è‚Ì‰~‚ğ‰ñ‚é
-    /// “Ëi’†‚ÍAü‰ñ‚¹‚¸‚É“Ëi‚ği‚ß‚éBü‰ñ‚ÍNavMesh‚ğg‚í‚¸A‰~üã‚Ì“_‚Ö’¼i‚ÅŒü‚©‚¤iŒy—Êj
+    /// æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã€å‘¨å›ã®ä¸­å¿ƒï¼ˆè¿·å­ã®åº§æ¨™ï¼‰ã‚’æ¸¡ã™ã€‚ç§»å‹•ãŒè¨±å¯ã•ã‚Œã¦ã„ã‚Œã°ã€ä¸­å¿ƒã®å‘¨ã‚Šã®å††ã‚’å›ã‚‹
+    /// çªé€²ä¸­ã¯ã€å‘¨å›ã›ãšã«çªé€²ã‚’é€²ã‚ã‚‹ã€‚å‘¨å›ã¯NavMeshã‚’ä½¿ã‚ãšã€å††å‘¨ä¸Šã®ç‚¹ã¸ç›´é€²ã§å‘ã‹ã†ï¼ˆè»½é‡ï¼‰
     /// </summary>
     public void Tick(Vector3 center)
     {
@@ -229,8 +231,8 @@ public class FireController : MonoBehaviour
     }
 
     /// <summary>
-    /// State‚ª•Ï‚í‚Á‚½‚Æ‚«‚ÉŒÄ‚ÔB‚±‚ê‚Ü‚Å‚ÌŒo˜H‚ğÌ‚Ä‚ÄAState‚É‡‚í‚¹‚ÄˆÚ“®‚ğ‹–‰Â^’â~‚·‚é
-    /// ‘I‘ğ’†‚Ì‰Î‚Íƒ}ƒEƒX‚ğ’Ç‚Á‚Ä“®‚­iŒÅ’è’†‚Í~‚Ü‚éjB‘I‘ğ’†‚Å‚È‚¯‚ê‚ÎAI‚Ì‹–‰Â‚É]‚¤
+    /// StateãŒå¤‰ã‚ã£ãŸã¨ãã«å‘¼ã¶ã€‚ã“ã‚Œã¾ã§ã®çµŒè·¯ã‚’æ¨ã¦ã¦ã€Stateã«åˆã‚ã›ã¦ç§»å‹•ã‚’è¨±å¯ï¼åœæ­¢ã™ã‚‹
+    /// é¸æŠä¸­ã®ç«ã¯ãƒã‚¦ã‚¹ã‚’è¿½ã£ã¦å‹•ãï¼ˆå›ºå®šä¸­ã¯æ­¢ã¾ã‚‹ï¼‰ã€‚é¸æŠä¸­ã§ãªã‘ã‚Œã°AIã®è¨±å¯ã«å¾“ã†
     /// </summary>
     public void ApplyState(FireState state)
     {
@@ -244,8 +246,8 @@ public class FireController : MonoBehaviour
     }
 
     /// <summary>
-    /// i‰»E‘Ş‰»‚ÅAƒf[ƒ^‚ğ“ü‚ê‘Ö‚¦‚éiMorphManager‚ªATypeManager‚Ì”F‰Â‚ÌŒã‚ÉŒÄ‚Ôj
-    /// FE“Áê–Ø—ìEƒV[ƒ“‚ÌQÆ‚Í‚»‚Ì‚Ü‚ÜBˆÚ“®‚Ìİ’èEí“¬iƒRƒ‰ƒCƒ_[jEEffect‚ğAV‚µ‚¢ƒf[ƒ^‚É‡‚í‚¹‚é
+    /// é€²åŒ–ãƒ»é€€åŒ–ã§ã€ãƒ‡ãƒ¼ã‚¿ã‚’å…¥ã‚Œæ›¿ãˆã‚‹ï¼ˆMorphManagerãŒã€TypeManagerã®èªå¯ã®å¾Œã«å‘¼ã¶ï¼‰
+    /// è‰²ãƒ»ç‰¹æ®Šæœ¨éœŠãƒ»ã‚·ãƒ¼ãƒ³ã®å‚ç…§ã¯ãã®ã¾ã¾ã€‚ç§»å‹•ã®è¨­å®šãƒ»æˆ¦é—˜ï¼ˆã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ï¼‰ãƒ»Effectã‚’ã€æ–°ã—ã„ãƒ‡ãƒ¼ã‚¿ã«åˆã‚ã›ã‚‹
     /// </summary>
     public void ChangeData(FireStateData data)
     {
@@ -261,8 +263,8 @@ public class FireController : MonoBehaviour
     }
 
     /// <summary>
-    /// “Áê–Ø—ì‚ğæ“¾‚·‚éi_Ğ‚ÌƒCƒ“ƒ^ƒ‰ƒNƒgE“Áê–Ø—ìƒAƒCƒeƒ€‚ğE‚Á‚½‚Æ‚«jB‚·‚Å‚É‚Á‚Ä‚¢‚ê‚Îfalse
-    /// i‰»‚Ì”»’è‚ÍAMorphManager‘¤‚Ås‚¤iFireManager‚ªÄ”»’è‚ğˆË—Š‚·‚éj
+    /// ç‰¹æ®Šæœ¨éœŠã‚’å–å¾—ã™ã‚‹ï¼ˆç¥ç¤¾ã®ã‚¤ãƒ³ã‚¿ãƒ©ã‚¯ãƒˆãƒ»ç‰¹æ®Šæœ¨éœŠã‚¢ã‚¤ãƒ†ãƒ ã‚’æ‹¾ã£ãŸã¨ãï¼‰ã€‚ã™ã§ã«æŒã£ã¦ã„ã‚Œã°false
+    /// é€²åŒ–ã®åˆ¤å®šã¯ã€MorphManagerå´ã§è¡Œã†ï¼ˆFireManagerãŒå†åˆ¤å®šã‚’ä¾é ¼ã™ã‚‹ï¼‰
     /// </summary>
     public bool TryAcquireSpecialKodama(SpecialKodamaKind type)
     {
@@ -277,9 +279,9 @@ public class FireController : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    //Inspector‚Ì•\¦—“‚ÆÀÛ‚Ì’l‚ğ‚»‚ë‚¦‚é
-    //•\¦—“‚ª‚³‚Á‚«•\¦‚µ‚½’l‚Æˆá‚¦‚ÎAInspector‚Å‘‚«Š·‚¦‚ç‚ê‚½‚Ì‚ÅAÀÛ‚Ì’l‚Ö”½‰f‚·‚éi–Ø—ì‚Í‰Î‚²‚Æ‚È‚Ì‚ÅA‚±‚Ì‰Î‚¾‚¯‚ÉŒø‚­j
-    //•Ï‚í‚ç‚È‚¯‚ê‚ÎAÀÛ‚Ì’l‚ğ•\¦—“‚ÖÊ‚·
+    //Inspectorã®è¡¨ç¤ºæ¬„ã¨å®Ÿéš›ã®å€¤ã‚’ãã‚ãˆã‚‹
+    //è¡¨ç¤ºæ¬„ãŒã•ã£ãè¡¨ç¤ºã—ãŸå€¤ã¨é•ãˆã°ã€Inspectorã§æ›¸ãæ›ãˆã‚‰ã‚ŒãŸã®ã§ã€å®Ÿéš›ã®å€¤ã¸åæ˜ ã™ã‚‹ï¼ˆæœ¨éœŠã¯ç«ã”ã¨ãªã®ã§ã€ã“ã®ç«ã ã‘ã«åŠ¹ãï¼‰
+    //å¤‰ã‚ã‚‰ãªã‘ã‚Œã°ã€å®Ÿéš›ã®å€¤ã‚’è¡¨ç¤ºæ¬„ã¸å†™ã™
     private void SyncDebugFields()
     {
         if (_kodama != null)
@@ -300,7 +302,7 @@ public class FireController : MonoBehaviour
 
         if (_debugSpecialKodama != _shownSpecial)
         {
-            _special = _debugSpecialKodama;   //None‚É‚µ‚ÄA‚Á‚Ä‚¢‚È‚¢ó‘Ô‚É–ß‚·‚±‚Æ‚à‚Å‚«‚é
+            _special = _debugSpecialKodama;   //Noneã«ã—ã¦ã€æŒã£ã¦ã„ãªã„çŠ¶æ…‹ã«æˆ»ã™ã“ã¨ã‚‚ã§ãã‚‹
             OnSpecialKodamaChanged?.Invoke();
         }
 
@@ -310,15 +312,42 @@ public class FireController : MonoBehaviour
 #endif
 
     /// <summary>
-    /// w’è‚µ‚½’n–Ê‚ÌÀ•W‚ğ–Ú“I’n‚É‚µ‚ÄˆÚ“®‚³‚¹‚éi‘I‘ğ’†‚Ì‰Î‚ªƒ}ƒEƒX‚ğ’Ç‚¢‚©‚¯‚é—pjB–Ú“I’n‚É‚Å‚«‚È‚¯‚ê‚Îfalse
+    /// æŒ‡å®šã—ãŸåœ°é¢ã®åº§æ¨™ã‚’ç›®çš„åœ°ã«ã—ã¦ç§»å‹•ã•ã›ã‚‹ï¼ˆé¸æŠä¸­ã®ç«ãŒãƒã‚¦ã‚¹ã‚’è¿½ã„ã‹ã‘ã‚‹ç”¨ï¼‰ã€‚ç›®çš„åœ°ã«ã§ããªã‘ã‚Œã°false
     /// </summary>
     public bool MoveTo(Vector3 point)
     {
         return _isInitialized && _mover.Follow(point);
     }
 
+    /// <summary>åˆæœŸé…ç½®ç”¨ã€‚æŒ‡å®šã—ãŸåº§æ¨™è¿‘ãã®NavMeshä¸Šã¸é…ç½®</summary>
+    public void Teleport(Vector3 point)
+    { 
+        if(_isInitialized)
+        {
+            _mover.Teleport(point);
+        }
+    }
+
+    /// <summary>æœ¨éœŠã®é‡ã‚’ç›´æ¥æŒ‡å®šã™ã‚‹ï¼ˆMorphManagerãŒã€KindæŒ‡å®šã®æœ¨éœŠé‡ã‚’åæ˜ ã™ã‚‹ã¨ãã«ä½¿ã†ï¼‰</summary>
+    public void SetKodamaCount(int count)
+    {
+        _kodama?.Set(count);
+    }
+
+    /// <summary>ç‰¹æ®Šæœ¨éœŠã‚’ç›´æ¥æŒ‡å®šã™ã‚‹ï¼ˆNoneã§å¤–ã™ï¼‰ã€‚if you specify kind, use to MorphManaer</summary>
+    public void SetSpecialKodama(SpecialKodamaKind type)
+    {
+        if(_special == type)
+        {
+            return;
+        }
+
+        _special = type;
+        OnSpecialKodamaChanged?.Invoke();
+    }
+
     /// <summary>
-    /// ¡‚ÌŒo˜H‚ğÌ‚Ä‚ÄA‚»‚Ìê‚Å~‚Ü‚éiƒ‰ƒWƒAƒ‹‚ğŠJ‚¢‚Ä‚¢‚éŠÔ‚È‚Çj
+    /// ä»Šã®çµŒè·¯ã‚’æ¨ã¦ã¦ã€ãã®å ´ã§æ­¢ã¾ã‚‹ï¼ˆãƒ©ã‚¸ã‚¢ãƒ«ã‚’é–‹ã„ã¦ã„ã‚‹é–“ãªã©ï¼‰
     /// </summary>
     public void StopMoving()
     {

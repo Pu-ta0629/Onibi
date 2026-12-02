@@ -1,44 +1,47 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// ‰Î‚ÉŠÖ‚·‚éŠÇ—‚Ì‘‹ŒûiMonoBehaviourjBInspector‚Ìİ’è‚ğó‚¯æ‚èA–ğŠ„‚²‚Æ‚ÌƒNƒ‰ƒX‚ğ‘g‚İ—§‚Ä‚ÄA–ˆƒtƒŒ[ƒ€‚Ì‡”Ô‚ğŒˆ‚ß‚é
-///   EFireRegistry  ‰Î‚Ì“o˜^Eæ“¾
-///   EFireStateBinder  State‚Ì•ÏX‚ğ‰Î‚ÆLight‚Ö”z‚é
-///   EFireInputHandler  ƒ}ƒEƒX‘€ìiŒÅ’èE’Ç]ƒ‚[ƒhE‘I‘ğ’†‚Ì‰Î‚ÌˆÚ“®j
-///   ELostChildFollowLink  –Àq‚Ö’Ç]æ‚ğ“n‚·
-///   EFireRadialMenuBinder  ƒ‰ƒWƒAƒ‹ƒƒjƒ…[‚Æ‚Ì˜AŒg
-///   EMorphManager  –Ø—ì—ÊE“Áê–Ø—ì‚É‰‚¶‚½A‰Î‚Ìi‰»E‘Ş‰»
-/// State‚Ìæ“¾E•ÏX‚Í‚·‚×‚ÄTypeManagerŒo—R‚Ås‚¤
+/// ç«ã«é–¢ã™ã‚‹ç®¡ç†ã®çª“å£ï¼ˆMonoBehaviourï¼‰ã€‚Inspectorã®è¨­å®šã‚’å—ã‘å–ã‚Šã€å½¹å‰²ã”ã¨ã®ã‚¯ãƒ©ã‚¹ã‚’çµ„ã¿ç«‹ã¦ã¦ã€æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã®é †ç•ªã‚’æ±ºã‚ã‚‹
+///   ãƒ»FireRegistry ï¼ ç«ã®ç™»éŒ²ãƒ»å–å¾—
+///   ãƒ»FireStateBinder ï¼ Stateã®å¤‰æ›´ã‚’ç«ã¨Lightã¸é…ã‚‹
+///   ãƒ»FireInputHandler ï¼ ãƒã‚¦ã‚¹æ“ä½œï¼ˆå›ºå®šãƒ»è¿½å¾“ãƒ¢ãƒ¼ãƒ‰ãƒ»é¸æŠä¸­ã®ç«ã®ç§»å‹•ï¼‰
+///   ãƒ»LostChildFollowLink ï¼ è¿·å­ã¸è¿½å¾“å…ˆã‚’æ¸¡ã™
+///   ãƒ»FireRadialMenuBinder ï¼ ãƒ©ã‚¸ã‚¢ãƒ«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã¨ã®é€£æº
+///   ãƒ»MorphManager ï¼ æœ¨éœŠé‡ãƒ»ç‰¹æ®Šæœ¨éœŠã«å¿œã˜ãŸã€ç«ã®é€²åŒ–ãƒ»é€€åŒ–
+/// Stateã®å–å¾—ãƒ»å¤‰æ›´ã¯ã™ã¹ã¦TypeManagerçµŒç”±ã§è¡Œã†
 /// </summary>
 public class FireManager : MonoBehaviour
 {
     [Header("Fires")]
-    [Tooltip("ƒV[ƒ“‚É’u‚¢‚Ä‚ ‚é‰ÎBŠ‚µ‚Ä‚¢‚éF‚¾‚¯“o˜^‚³‚ê‚é")]
+    [Tooltip("ã‚·ãƒ¼ãƒ³ã«ç½®ã„ã¦ã‚ã‚‹ç«ã€‚æ‰€æŒã—ã¦ã„ã‚‹è‰²ã ã‘ç™»éŒ²ã•ã‚Œã‚‹")]
     [SerializeField] private FireController[] _sceneFires;
-    [Tooltip("ƒXƒe[ƒWŠJn‚Éƒ‰ƒWƒAƒ‹‚Å‘I‘ğÏ‚İ‚É‚·‚é‰Îi–Àq‚ÌÅ‰‚Ì’Ç]æ‚É‚È‚éj")]
-    [SerializeField] private FireColor _initialSelectColor = FireColor.Red;
+    [Tooltip("ã‚¹ãƒ†ãƒ¼ã‚¸é–‹å§‹æ™‚ã«ãƒ©ã‚¸ã‚¢ãƒ«ã¸ç™»éŒ²æ¸ˆã¿ã®ç«ã€‚ã“ã‚Œä»¥å¤–ã®è‰²ã¯ã€ç„šãæœ¨ã«ç«ã‚’ã¤ã‘ã‚‹ã¾ã§éè¡¨ç¤ºã§å¾…æ©Ÿã™ã‚‹")]
+    [SerializeField] private FireColor[] _initialColor = { FireColor.Red };
+    [Tooltip("ã‚¹ãƒ†ãƒ¼ã‚¸é–‹å§‹æ™‚ã«ãƒ©ã‚¸ã‚¢ãƒ«ã§é¸æŠæ¸ˆã¿ã«ã™ã‚‹ç«ï¼ˆåˆæœŸç™»éŒ²ã®è‰²ã®ä¸­ã‹ã‚‰é¸ã¶ï¼‰")]
+    [SerializeField] private  FireColor _initialSelectColor = FireColor.Red;
 
     [Header("RadialMenu")]
     [SerializeField] private RadialMenu _radialMenu;
-    [Tooltip("ƒ‰ƒWƒAƒ‹‚É•\¦‚·‚é‰Î‚Ì•¶šEƒAƒCƒRƒ“Bİ’è‚Ì‚È‚¢‰Î‚ÍF‚Ì–¼‘O‚Å•\¦‚·‚é")]
+    [Tooltip("ãƒ©ã‚¸ã‚¢ãƒ«ã«è¡¨ç¤ºã™ã‚‹ç«ã®æ–‡å­—ãƒ»ã‚¢ã‚¤ã‚³ãƒ³ã€‚è¨­å®šã®ãªã„ç«ã¯è‰²ã®åå‰ã§è¡¨ç¤ºã™ã‚‹")]
     [SerializeField] private FireRadialEntry[] _radialEntries;
 
     [Header("Light")]
-    [Tooltip("‰Î‚É•t‘®‚·‚éLight‚ğŠÇ—‚·‚éB–¾‚é‚³ƒŒƒxƒ‹‚²‚Æ‚ÌŒõ—Ê‚Í‘S‚Ä‚Ì‰Î‚Å‹¤’Ê‚ÅA‚±‚±‚Åİ’è‚·‚é")]
+    [Tooltip("ç«ã«ä»˜å±ã™ã‚‹Lightã‚’ç®¡ç†ã™ã‚‹ã€‚æ˜ã‚‹ã•ãƒ¬ãƒ™ãƒ«ã”ã¨ã®å…‰é‡ã¯å…¨ã¦ã®ç«ã§å…±é€šã§ã€ã“ã“ã§è¨­å®šã™ã‚‹")]
     [SerializeField] private LightManager _lightManager;
 
     [Header("Effect")]
-    [Tooltip("FireColor‚²‚Æ‚ÌEffect‚ÌFBEffect–{‘Ì‚ÍAFireStateData‚ª‚Â")]
+    [Tooltip("FireColorã”ã¨ã®Effectã®è‰²ã€‚Effectæœ¬ä½“ã¯ã€FireStateDataãŒæŒã¤")]
     [SerializeField] private FireEffectCatalog _effectCatalog;
 
     [Header("Morph")]
-    [Tooltip("‘S‚Ä‚ÌFireStateDataB–Ø—ì—Ê‚É‰‚¶‚½i‰»æE‘Ş‰»æ‚ÌŒŸõ‚Ég‚¤")]
+    [Tooltip("å…¨ã¦ã®FireStateDataã€‚æœ¨éœŠé‡ã«å¿œã˜ãŸé€²åŒ–å…ˆãƒ»é€€åŒ–å…ˆã®æ¤œç´¢ã«ä½¿ã†")]
     [SerializeField] private FireStateCatalog _stateCatalog;
 
     [Header("Darkness")]
-    [Tooltip("–Àq‚Ìü‚è‚ÌˆÃ‚³‚Ì”»’èİ’èBˆÃ‚¢‚Æ–Àq‚Í’Ç]‚µ‚È‚­‚È‚é")]
+    [Tooltip("è¿·å­ã®å‘¨ã‚Šã®æš—ã•ã®åˆ¤å®šè¨­å®šã€‚æš—ã„ã¨è¿·å­ã¯è¿½å¾“ã—ãªããªã‚‹")]
     [SerializeField] private DarknessConfig _darknessConfig = new DarknessConfig();
 
     private TypeManager _typeManager;
@@ -54,25 +57,26 @@ public class FireManager : MonoBehaviour
     private DarkDamageReaction _darkDamage;
     private bool _isInitialized;
 
-    /// <summary>ƒ‰ƒWƒAƒ‹‚ÌMenu€–Ú‚ª‘I‚Î‚ê‚½‚Æ‚«‚É’Ê’m‚·‚éiMenu‰æ–Ê‚ğŠJ‚­‘¤‚ªw“Ç‚·‚éj</summary>
+    /// <summary>ãƒ©ã‚¸ã‚¢ãƒ«ã®Menué …ç›®ãŒé¸ã°ã‚ŒãŸã¨ãã«é€šçŸ¥ã™ã‚‹ï¼ˆMenuç”»é¢ã‚’é–‹ãå´ãŒè³¼èª­ã™ã‚‹ï¼‰</summary>
     public event System.Action OnMenuRequested;
 
     public FireInventory fireInventory => _fireInventory;
 
-    /// <summary>–Àq‚Ìü‚è‚ÌˆÃ‚³‚ÌŒŸ’miˆÃ‚¢‚Æ‚«‚Ìˆ—‚ÍAddReaction‚Å’Ç‰Á‚Å‚«‚éj</summary>
+    /// <summary>è¿·å­ã®å‘¨ã‚Šã®æš—ã•ã®æ¤œçŸ¥ï¼ˆæš—ã„ã¨ãã®å‡¦ç†ã¯AddReactionã§è¿½åŠ ã§ãã‚‹ï¼‰</summary>
     public DarknessSensor darkness => _darkness;
 
     #region Initialize
     /// <summary>
-    /// InitializeManager‚©‚çˆê“x‚¾‚¯ŒÄ‚ÔBhitWorld: ‘Sˆõ‚Å‹¤—L‚·‚é“–‚½‚è”»’è‚Ì¢ŠE / kodamaStock: ‰Î‚ª“Ëi‚ÅÁ”ï‚·‚é–Ø—ì
+    /// InitializeManagerã‹ã‚‰ä¸€åº¦ã ã‘å‘¼ã¶ã€‚hitWorld: å…¨å“¡ã§å…±æœ‰ã™ã‚‹å½“ãŸã‚Šåˆ¤å®šã®ä¸–ç•Œ / kodamaStock: ç«ãŒçªé€²ã§æ¶ˆè²»ã™ã‚‹æœ¨éœŠ
     /// </summary>
     public void Initialize(TypeManager typeManager, InputManager inputManager, LostChildController lostChild, Camera mainCamera, HitWorld hitWorld, KodamaStock kodamaStock)
     {
         if (typeManager == null || inputManager == null || lostChild == null || mainCamera == null || hitWorld == null || kodamaStock == null
             || _radialMenu == null || _lightManager == null || _effectCatalog == null || _stateCatalog == null)
         {
-            //‚Ç‚ê‚ªNull‚©•ª‚©‚é‚æ‚¤‚É‚·‚éi‚±‚±‚Å~‚Ü‚é‚ÆA‰Î‚Í1‚Â‚à“o˜^‚³‚ê‚¸AoŒ»‚µ‚È‚¢j
-            Debug.LogError("[FireManager] Initialize : Reference is Null!!! ‰Šú‰»‚ğ’†~‚µ‚½‚Ì‚Å‰Î‚Ío‚Ü‚¹‚ñBNull = "
+            //AI
+            //ã©ã‚ŒãŒNullã‹åˆ†ã‹ã‚‹ã‚ˆã†ã«ã™ã‚‹ï¼ˆã“ã“ã§æ­¢ã¾ã‚‹ã¨ã€ç«ã¯1ã¤ã‚‚ç™»éŒ²ã•ã‚Œãšã€å‡ºç¾ã—ãªã„ï¼‰
+            Debug.LogError("[FireManager] Initialize : Reference is Null!!! åˆæœŸåŒ–ã‚’ä¸­æ­¢ã—ãŸã®ã§ç«ã¯å‡ºã¾ã›ã‚“ã€‚Null = "
                 + (typeManager == null ? "typeManager " : "")
                 + (inputManager == null ? "inputManager " : "")
                 + (lostChild == null ? "lostChild " : "")
@@ -90,17 +94,17 @@ public class FireManager : MonoBehaviour
         _lostChild = lostChild;
 
         _fireInventory = new FireInventory();
-        _fireInventory.Initialize();
+        _fireInventory.Initialize(_initialColor);
         _lightManager.Initialize();
         _lightManager.SetDarkThreshold(_darknessConfig.DarkThreshold);
 
-        //–Àq‚Ìü‚è‚Ì–¾‚é‚³‚ğŒŸ’m‚·‚éB–¾‚é‚¢‚Æ’â~AˆÃ‚¢‚Æƒ_ƒ[ƒWB‚â‚è‚½‚¢‚±‚Æ‚ª‘‚¦‚½‚çA‚±‚±‚ÉReaction‚ğ‘«‚·
+        //è¿·å­ã®å‘¨ã‚Šã®æ˜ã‚‹ã•ã‚’æ¤œçŸ¥ã™ã‚‹ã€‚æ˜ã‚‹ã„ã¨åœæ­¢ã€æš—ã„ã¨ãƒ€ãƒ¡ãƒ¼ã‚¸ã€‚ã‚„ã‚ŠãŸã„ã“ã¨ãŒå¢—ãˆãŸã‚‰ã€ã“ã“ã«Reactionã‚’è¶³ã™
         _darkness = new DarknessSensor(_lostChild.transform, _lightManager.GetLightLevelAt, _darknessConfig);
         _darkness.AddBrightReaction(new StopFollowReaction(_lostChild));
         _darkDamage = new DarkDamageReaction(_lostChild, _darknessConfig);
         _darkness.AddReaction(_darkDamage);
 
-        _registry = new FireRegistry(_typeManager, _lightManager, mainCamera, hitWorld, _lostChild, kodamaStock.count, _effectCatalog);   //–Ø—ì‚Í‰Î‚²‚Æ‚É‚ÂBkodamaStock‚Ì—Ê‚ÍuŠe‰Î‚ªÅ‰‚É‚Â—Êv‚Æ‚µ‚Äg‚¤
+        _registry = new FireRegistry(_typeManager, _lightManager, mainCamera, hitWorld, _lostChild, kodamaStock.count, _effectCatalog);   //æœ¨éœŠã¯ç«ã”ã¨ã«æŒã¤ã€‚kodamaStockã®é‡ã¯ã€Œå„ç«ãŒæœ€åˆã«æŒã¤é‡ã€ã¨ã—ã¦ä½¿ã†
         _stateBinder = new FireStateBinder(_typeManager, _registry, _lightManager);
         _inputHandler = new FireInputHandler(_typeManager, inputManager, _registry);
         _followLink = new LostChildFollowLink(_typeManager, _registry, _lostChild, _darkness);
@@ -108,14 +112,15 @@ public class FireManager : MonoBehaviour
         _isInitialized = true;
 
         RegisterInitialFires();
+        HideUnownedFires();
         SelectInitialFire();
 
-        //Š‚µ‚Ä‚¢‚é‰Î‚ğƒ‰ƒWƒAƒ‹‚Ì€–Ú‚Æ‚µ‚Ä“o˜^‚·‚éi‘I‘ğÏ‚İ‚Ì‰Î‚Ì”½‰f‚à‚±‚±‚Ås‚¤j
+        //æ‰€æŒã—ã¦ã„ã‚‹ç«ã‚’ãƒ©ã‚¸ã‚¢ãƒ«ã®é …ç›®ã¨ã—ã¦ç™»éŒ²ã™ã‚‹ï¼ˆé¸æŠæ¸ˆã¿ã®ç«ã®åæ˜ ã‚‚ã“ã“ã§è¡Œã†ï¼‰
         _radialMenuBinder = new FireRadialMenuBinder();
         _radialMenuBinder.Initialize(_radialMenu, _typeManager, _fireInventory, this, _radialEntries);
     }
 
-    //‰Šú‘•”õ‚Ì‰Î‚ğ“o˜^‚·‚éBŠ‚µ‚Ä‚¢‚éF‚¾‚¯“o˜^‚³‚ê‚é
+    //åˆæœŸè£…å‚™ã®ç«ã‚’ç™»éŒ²ã™ã‚‹ã€‚æ‰€æŒã—ã¦ã„ã‚‹è‰²ã ã‘ç™»éŒ²ã•ã‚Œã‚‹
     private void RegisterInitialFires()
     {
         if (_sceneFires == null)
@@ -132,7 +137,7 @@ public class FireManager : MonoBehaviour
         }
     }
 
-    //ƒXƒe[ƒWŠJn‚ÉAw’è‚µ‚½‰Îi’Êí‚ÍÔj‚ğ‘I‘ğÏ‚İ‚É‚·‚éB‚±‚ê‚Å–Àq‚Ì’Ç]æ‚àŒˆ‚Ü‚é
+    //ã‚¹ãƒ†ãƒ¼ã‚¸é–‹å§‹æ™‚ã«ã€æŒ‡å®šã—ãŸç«ï¼ˆé€šå¸¸ã¯èµ¤ï¼‰ã‚’é¸æŠæ¸ˆã¿ã«ã™ã‚‹ã€‚ã“ã‚Œã§è¿·å­ã®è¿½å¾“å…ˆã‚‚æ±ºã¾ã‚‹
     private void SelectInitialFire()
     {
         if (_initialSelectColor != FireColor.None)
@@ -144,7 +149,7 @@ public class FireManager : MonoBehaviour
 
     #region Public
     /// <summary>
-    /// ‰Î‚ğV‚µ‚­Šl“¾‚µ‚½‚Æ‚«‚ÉŒÄ‚ÔBŠƒŠƒXƒg‚Ö’Ç‰Á‚µAƒ‰ƒWƒAƒ‹‚É€–Ú‚ª‘‚¦‚é
+    /// ç«ã‚’æ–°ã—ãç²å¾—ã—ãŸã¨ãã«å‘¼ã¶ã€‚æ‰€æŒãƒªã‚¹ãƒˆã¸è¿½åŠ ã—ã€ãƒ©ã‚¸ã‚¢ãƒ«ã«é …ç›®ãŒå¢—ãˆã‚‹
     /// </summary>
     public bool AcquireFire(FireController fire)
     {
@@ -161,12 +166,12 @@ public class FireManager : MonoBehaviour
         }
 
         _registry.Register(fire);
-        _morph.MarkDirty();   //V‚µ‚¢‰Î‚àA¡‚Ì–Ø—ì—Ê‚Å”»’è‚·‚é
+        _morph.MarkDirty();   //æ–°ã—ã„ç«ã‚‚ã€ä»Šã®æœ¨éœŠé‡ã§åˆ¤å®šã™ã‚‹
         return true;
     }
 
     /// <summary>
-    /// ƒ‰ƒWƒAƒ‹ƒƒjƒ…[‚Å‰Î‚ª‘I‚Î‚ê‚½‚Æ‚«‚ÉŒÄ‚Ôi‘I‘ğ’†‚Ì‰Î‚ğ‚à‚¤ˆê“x‘I‚Ô‚Æ‘I‘ğ‰ğœj
+    /// ãƒ©ã‚¸ã‚¢ãƒ«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã§ç«ãŒé¸ã°ã‚ŒãŸã¨ãã«å‘¼ã¶ï¼ˆé¸æŠä¸­ã®ç«ã‚’ã‚‚ã†ä¸€åº¦é¸ã¶ã¨é¸æŠè§£é™¤ï¼‰
     /// </summary>
     public void ToggleSelectFire(FireColor color)
     {
@@ -180,7 +185,7 @@ public class FireManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒ‰ƒWƒAƒ‹ƒƒjƒ…[‚ğŠJ‚¢‚½E•Â‚¶‚½‚Æ‚«‚ÉŒÄ‚ÔiŠJ‚¢‚Ä‚¢‚éŠÔA‘I‘ğ’†‚Ì‰Î‚Í’â~‚·‚éj
+    /// ãƒ©ã‚¸ã‚¢ãƒ«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‹ã„ãŸãƒ»é–‰ã˜ãŸã¨ãã«å‘¼ã¶ï¼ˆé–‹ã„ã¦ã„ã‚‹é–“ã€é¸æŠä¸­ã®ç«ã¯åœæ­¢ã™ã‚‹ï¼‰
     /// </summary>
     public void SetRadialOpen(bool isOpen)
     {
@@ -188,7 +193,7 @@ public class FireManager : MonoBehaviour
     }
 
     /// <summary>
-    /// w’è‚µ‚½’n“_‚ÌŒõ—Êi0-15jBŠ‚µ‚Ä‚¢‚é‘S‚Ä‚Ì‰Î‚Ì‚¤‚¿AÅ‚à–¾‚é‚¢’l‚ğ•Ô‚·
+    /// æŒ‡å®šã—ãŸåœ°ç‚¹ã®å…‰é‡ï¼ˆ0-15ï¼‰ã€‚æ‰€æŒã—ã¦ã„ã‚‹å…¨ã¦ã®ç«ã®ã†ã¡ã€æœ€ã‚‚æ˜ã‚‹ã„å€¤ã‚’è¿”ã™
     /// </summary>
     public float GetLightLevelAt(Vector3 point)
     {
@@ -196,7 +201,7 @@ public class FireManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒ‰ƒWƒAƒ‹‚ÌMenu€–Ú‚ª‘I‚Î‚ê‚½‚Æ‚«‚ÉŒÄ‚ÔBMenu‰æ–Ê‚ğŠJ‚­ˆË—Š‚ğ’Ê’m‚·‚é
+    /// ãƒ©ã‚¸ã‚¢ãƒ«ã®Menué …ç›®ãŒé¸ã°ã‚ŒãŸã¨ãã«å‘¼ã¶ã€‚Menuç”»é¢ã‚’é–‹ãä¾é ¼ã‚’é€šçŸ¥ã™ã‚‹
     /// </summary>
     public void RequestMenu()
     {
@@ -205,8 +210,8 @@ public class FireManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒ‰ƒWƒAƒ‹‚Å‘I‘ğ’†‚Ì‰Î‚ªA“Áê–Ø—ì‚ğæ‚ê‚é‚©
-    /// _Ğ‚ÌƒCƒ“ƒ^ƒ‰ƒNƒg‚Å‚«‚é‚©E“Áê–Ø—ìƒAƒCƒeƒ€‚ğE‚¦‚é‚©‚Ì”»’è‚Ég‚¤i‚·‚Å‚É‚Á‚Ä‚¢‚ê‚ÎAfalsej
+    /// ãƒ©ã‚¸ã‚¢ãƒ«ã§é¸æŠä¸­ã®ç«ãŒã€ç‰¹æ®Šæœ¨éœŠã‚’å–ã‚Œã‚‹ã‹
+    /// ç¥ç¤¾ã®ã‚¤ãƒ³ã‚¿ãƒ©ã‚¯ãƒˆã§ãã‚‹ã‹ãƒ»ç‰¹æ®Šæœ¨éœŠã‚¢ã‚¤ãƒ†ãƒ ã‚’æ‹¾ãˆã‚‹ã‹ã®åˆ¤å®šã«ä½¿ã†ï¼ˆã™ã§ã«æŒã£ã¦ã„ã‚Œã°ã€falseï¼‰
     /// </summary>
     public bool CanAcquireSpecialKodama()
     {
@@ -216,8 +221,8 @@ public class FireManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒ‰ƒWƒAƒ‹‚Å‘I‘ğ’†‚Ì‰Î‚ÉA“Áê–Ø—ì‚ğ“n‚·Bæ‚ê‚È‚¯‚ê‚Îfalse
-    /// ¬Œ÷‚µ‚½‚çAMorphManager‚ªŸ‚ÌƒtƒŒ[ƒ€‚Åi‰»‚ğ”»’è‚·‚é
+    /// ãƒ©ã‚¸ã‚¢ãƒ«ã§é¸æŠä¸­ã®ç«ã«ã€ç‰¹æ®Šæœ¨éœŠã‚’æ¸¡ã™ã€‚å–ã‚Œãªã‘ã‚Œã°false
+    /// æˆåŠŸã—ãŸã‚‰ã€MorphManagerãŒæ¬¡ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§é€²åŒ–ã‚’åˆ¤å®šã™ã‚‹
     /// </summary>
     public bool TryAcquireSpecialKodama(SpecialKodamaKind type)
     {
@@ -237,7 +242,75 @@ public class FireManager : MonoBehaviour
         fire = null;
         return _isInitialized && _registry.TryGet(color, out fire);
     }
+
+    /// <summary>
+    /// ç„šãæœ¨ã«ç«ãŒã¤ã„ãŸã¨ãã«å‘¼ã¶ï¼ˆFireManagerã‹ã‚‰ï¼‰
+    /// ã‚·ãƒ¼ãƒ³ã§å¾…æ©Ÿã—ã¦ã„ã‚‹åŒã˜è‰²ã®ç«ã‚’ã€æ‰€æŒãƒªã‚¹ãƒˆã«åŠ ãˆã€ä½ç½®ã¨å½¢ã‚’ä¸ãˆã¦æœ‰åŠ¹ã«ã™ã‚‹ï¼ˆãƒ©ã‚¸ã‚¢ãƒ«ã«é …ç›®ãŒå¢—ãˆã‚‹ï¼‰
+    /// </summary>
+    public bool TryLightFire(FireColor color, FireKind kind, Vector3 position)
+    {
+        if(!_isInitialized)
+        {
+            return false;
+        }
+
+        FireController fire = FindSceneFire(color);
+        if (fire == null)
+        {
+            Debug.LogWarning($"[FireManager] TryLightFire : {color} is not in SceneFire");
+            return false;
+        }
+
+        //ç™»éŒ²ï¼ˆåˆæœŸåŒ–ï¼‰ã¨ä½ç½®ãƒ»å½¢ã®è¨­å®šã€éè¡¨ç¤ºã®å†…ã«æ¸ˆã¾ã›ã¦ã‹ã‚‰æœ‰åŠ¹ã«ã™ã‚‹
+        if(!AcquireFire(fire))
+        {
+            return false;
+        }
+
+        fire.Teleport(position);
+        _morph.TrySetKind(color, kind);
+        fire.gameObject.SetActive(true);
+        return true;
+    }
+
     #endregion
+
+    #region Private
+    //ç«ã®AIã‚’é€²ã‚ã‚‹ã€‚è¿·å­ã®åº§æ¨™ã‚’ä¸­å¿ƒã«æ¸¡ã™ï¼ˆå‹•ã„ã¦ã‚ˆã„ã‹ã®åˆ¤å®šã¯å„ç«ãŒè¡Œã†ï¼‰
+    private void TickFires()
+    {
+        Vector3 center = _lostChild.transform.position;
+        for (int i = 0; i < _registry.all.Count; i++)
+        {
+            _registry.all[i].Tick(center);
+        }
+    }
+
+    //æ‰€æŒã—ã¦ã„ãªã„ç«ã¯ã€ç„šãæœ¨ã«ç«ãŒä»˜ãã¾ã§éè¡¨ç¤ºã«ã—ã¦ãŠã
+    private void HideUnownedFires()
+    {
+        if (_sceneFires == null)return;
+        for (int i = 0; i < _sceneFires.Length; i++)
+        {
+            if (_sceneFires[i] != null && !_fireInventory.Has(_sceneFires[i].Color))
+            {
+                _sceneFires[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    private FireController FindSceneFire(FireColor color)
+    {
+        if (_sceneFires == null) return null;
+        for (int i = 0; i < _sceneFires.Length; i++)
+        {
+            if (_sceneFires[i] != null && _sceneFires[i].Color == color)
+            {
+                return _sceneFires[i];
+            }
+        }
+        return null;
+    }
 
     #region UnityLifeCycle
     private void Update()
@@ -247,12 +320,12 @@ public class FireManager : MonoBehaviour
             return;
         }
 
-        _inputHandler.Tick();            //‘I‘ğ’†‚Ì‰Î‚Ìƒ}ƒEƒX’Ç]
-        _darkness.Tick();                //–Àq‚Ìü‚è‚ÌˆÃ‚³‚Ì”»’è
-        _darkDamage.Tick(Time.deltaTime);//œŒÆŠÔ‚Ìƒ_ƒ[ƒW
-        _followLink.Tick();              //–Àq‚Ö’Ç]æ‚ğ“n‚·
-        _lostChild.UpdateCombat();       //‰Î‚ª–Àq‚Ìõ“GŒ‹‰Ê‚ğ“Ç‚Ş‚Ì‚ÅA‰Î‚ÌTick‚æ‚èæ‚ÉXV‚·‚é
-        _morph.Tick();                   //–Ø—ì—ÊE“Áê–Ø—ì‚É‰‚¶‚ÄAi‰»E‘Ş‰»‚ğ”»’è‚·‚é
+        _inputHandler.Tick();            //é¸æŠä¸­ã®ç«ã®ãƒã‚¦ã‚¹è¿½å¾“
+        _darkness.Tick();                //è¿·å­ã®å‘¨ã‚Šã®æš—ã•ã®åˆ¤å®š
+        _darkDamage.Tick(Time.deltaTime);//æ…ˆå§‘é–“ã®ãƒ€ãƒ¡ãƒ¼ã‚¸
+        _followLink.Tick();              //è¿·å­ã¸è¿½å¾“å…ˆã‚’æ¸¡ã™
+        _lostChild.UpdateCombat();       //ç«ãŒè¿·å­ã®ç´¢æ•µçµæœã‚’èª­ã‚€ã®ã§ã€ç«ã®Tickã‚ˆã‚Šå…ˆã«æ›´æ–°ã™ã‚‹
+        _morph.Tick();                   //æœ¨éœŠé‡ãƒ»ç‰¹æ®Šæœ¨éœŠã«å¿œã˜ã¦ã€é€²åŒ–ãƒ»é€€åŒ–ã‚’åˆ¤å®šã™ã‚‹
         TickFires();
     }
 
@@ -268,7 +341,7 @@ public class FireManager : MonoBehaviour
     #endregion
 
     #region Debug
-    //ƒRƒ“ƒeƒLƒXƒgƒƒjƒ…[iFireManager‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì‰Eãu:vj‚ÅA“Áê–Ø—ì‚Ìæ“¾‚ğƒeƒXƒg‚·‚é
+    //ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆãƒ¡ãƒ‹ãƒ¥ãƒ¼ï¼ˆFireManagerã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å³ä¸Šã€Œ:ã€ï¼‰ã§ã€ç‰¹æ®Šæœ¨éœŠã®å–å¾—ã‚’ãƒ†ã‚¹ãƒˆã™ã‚‹
     [ContextMenu("GetKitsunebi")] private void DebugGetKitsunebi() => DebugGet(SpecialKodamaKind.KitsuneKodama);
     [ContextMenu("GetKakurebi")] private void DebugGetKakurebi() => DebugGet(SpecialKodamaKind.KakureKodama);
     [ContextMenu("GetOnibi")] private void DebugGetOnibi() => DebugGet(SpecialKodamaKind.OniKodama);
@@ -287,15 +360,5 @@ public class FireManager : MonoBehaviour
     }
     #endregion
 
-    #region Private
-    //‰Î‚ÌAI‚ği‚ß‚éB–Àq‚ÌÀ•W‚ğ’†S‚É“n‚·i“®‚¢‚Ä‚æ‚¢‚©‚Ì”»’è‚ÍŠe‰Î‚ªs‚¤j
-    private void TickFires()
-    {
-        Vector3 center = _lostChild.transform.position;
-        for (int i = 0; i < _registry.all.Count; i++)
-        {
-            _registry.all[i].Tick(center);
-        }
-    }
     #endregion
 }

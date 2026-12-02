@@ -76,6 +76,8 @@ public class FireLightConfig
     [Header("Debug")]
     [Tooltip("Sceneビューに、照らされる範囲(黄=外側 / 緑=内側 / 赤=暗いと判定される境界)を表示する")]
     public bool ShowGizmo = true;
+    [Tooltip("ONなら、迷子用のPointLightを火の色にする。OFFなら白で固定")]
+    public bool PointUsesFireColor = true;
 
     private static readonly FireLightLevel Fallback = new FireLightLevel();
 
@@ -220,7 +222,7 @@ public class FireLight
         if (_point != null)
         {
             _point.type = LightType.Point;
-            _point.color = _color;
+            _point.color = _config.PointUsesFireColor ? _color : Color.white;
             _point.intensity = _config.GetPointIntensity(index);
             _point.range = _config.GetPointRange(index);
             _point.cullingMask = _config.ResolvePointMask();

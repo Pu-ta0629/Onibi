@@ -78,7 +78,7 @@ public class FireWood : MonoBehaviour, IHittable, IHitTarget, IFireTarget
     }
     public void TakeDamage(int damage)
     {
-        if (_isInitialized || isBurned) return;
+        if (!_isInitialized || isBurned) return;
         _health.TakeDamage(damage);
     }
     #endregion

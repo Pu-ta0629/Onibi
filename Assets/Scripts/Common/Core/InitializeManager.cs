@@ -12,6 +12,7 @@ public class InitializeManager : MonoBehaviour
     [SerializeField] private LostChildController _lostChildController;
     [SerializeField] private StageManager _stageManager;
     [SerializeField] private FireManager _fireManager;
+    [SerializeField] private FireWoodManager _fireWoodManager; 
     [SerializeField] private CameraManager _cameraManager;
 
 
@@ -55,6 +56,7 @@ public class InitializeManager : MonoBehaviour
         _lostChildController.Initialize(_hitWorld, mainCamera);
         _stageManager.Initialize(_hitWorld, _lostChildController, mainCamera);
         _fireManager.Initialize(_typeManager, _inputManager, _lostChildController, mainCamera, _hitWorld, _kodamaStock);
+        _fireWoodManager.Initialize(_stageManager.Context?.Stage, _hitWorld, _fireManager);
         _cameraManager.Initialize(_typeManager, _fireManager, _lostChildController);
     }
     #endregion

@@ -22,7 +22,7 @@ MonoBehaviour:
     _rotationY: 0
     _radius: 5
   _fires:
-  - _position: {x: 10, y: 0, z: 10}
+  - _position: {x: -50, y: 0, z: -50}
     _rotationY: 0
     _kind: 0
     _color: 4

@@ -213,6 +213,17 @@ public class Mover
         }
     }
 
+    /// <summary>
+    /// 指定した座標の近くのNavMesh上へ、その場へ置く（Stage開始時・火の生成ジの初期配置）
+    /// NavMeshが見つからなければ、座標をそのまま使う。経路は捨てる
+    /// </summary>
+    public void Teleport(Vector3 point)
+    {
+        SetAgentEnabled(false);
+        _transform.position = TryFindSpawnPosition(point, out Vector3 onNavMesh) ? onNavMesh : point;
+        _hasDestination = false;
+    }
+
     public bool TryFindSpawnPosition(Vector3 point, out Vector3 result)
     {
         if (TrySamplePosition(point, out Vector3 onNavMesh, _sampleDistance))
