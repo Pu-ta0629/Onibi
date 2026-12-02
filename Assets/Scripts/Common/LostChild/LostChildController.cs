@@ -34,7 +34,7 @@ public class LostChildController : MonoBehaviour, IHittable,IHitTarget
     private bool _isFrozen;
     private NavFollowResult _lastResult = NavFollowResult.Following;
 
-    private readonly KodamaStack _kodamaStack = new KodamaStack();
+    private readonly KodamaStack _kodamaStack = new KodamaStack(0);
 
     /// <summary>迷子のライフ</summary>
     public Health life => _life;

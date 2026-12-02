@@ -16,32 +16,71 @@ public class KodamaStack
     ///<summary>通常の木霊の数</summary>
     public int NormalCount  => _normalCount;
 
+    public KodamaStack(int initialNormalCount)
+    {
+        _normalCount = Mathf.Max(0, initialNormalCount);
+    }
+
     ///<summary>特殊木霊の、指定した種類の数</summary>
     public int GetSpecialCount(SpecialKodamaKind kind)
     {
         return _specialCounts.TryGetValue(kind,out int count) ? count : 0;
     }
 
-    ///<summary>木霊を、指定した量だけ積む</summary>
+    ///<summary>木霊を、指定した量だけ積む(旧版のため変更してください)</summary>
     public void Add(KodamaData data,int amount = 1)
     {
-
-        if(data == null || amount <= 0)
+        Add(data.SpecialKind,amount);
+    }
+    /// <summary>
+    /// 木霊を、種類と数で積む。種類がNoneなら通常の木霊として積む
+    /// </summary>
+    public void Add(SpecialKodamaKind kind, int amount = 1)
+    {
+        if(amount <= 0)
         {
             return;
         }
 
-        if(data.IsSpecial)
-        {
-            _specialCounts[data.SpecialKind] = GetSpecialCount(data.SpecialKind) + amount;
-        }
-        else
+        if(kind == SpecialKodamaKind.None)
         {
             _normalCount += amount;
         }
+        else
+        {
+            _specialCounts[kind] = GetSpecialCount(kind) + amount;
+        }
 
-        Debug.Log($"[KodamaStack] Add : {data.name} + {amount} (normal = {_normalCount})");
         Changed?.Invoke();
+    }
+
+    public void Set(SpecialKodamaKind kind,int amount)
+    {
+        int next = Mathf.Max(0, amount);
+
+        if(kind == SpecialKodamaKind.None)
+        {
+            if(kind == SpecialKodamaKind.None)
+            {
+                if(_normalCount == next)
+                {
+                    return;
+                }
+
+                _normalCount = next;
+            }
+            else
+            {
+                if(GetSpecialCount(kind) == next)
+                {
+                    return;
+                }
+
+                _specialCounts[kind] = next;
+            }
+
+            Changed?.Invoke();
+        }
     }
 
     ///<summary>すべて空にする</summary>
