@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 /// <summary>
 /// 火に関する管理の窓口（MonoBehaviour）。Inspectorの設定を受け取り、役割ごとのクラスを組み立てて、毎フレームの順番を決める
@@ -22,8 +23,19 @@ public class FireManager : MonoBehaviour
 
     [Header("RadialMenu")]
     [SerializeField] private RadialMenu _radialMenu;
-    [Tooltip("ラジアルに表示する火の文字・アイコン。設定のない火は色の名前で表示する")]
-    [SerializeField] private FireRadialEntry[] _radialEntries;
+    [Tooltip("ラジアルの外周8マスに置く火。真上が0番目で時計回り（離・坤・兌・乾・坎・艮・震・巽）。Noneのマスは、何も選ばずに閉じるマス")]
+    [SerializeField]
+    private FireColor[] _radialSlotColors =
+     {
+        FireColor.Red,
+        FireColor.Magenta,
+        FireColor.Blue,
+        FireColor.Cyan,
+        FireColor.None,
+        FireColor.White,
+        FireColor.Green,
+        FireColor.Yellow,
+    };
 
     [Header("Light")]
     [Tooltip("火に付属するLightを管理する。明るさレベルごとの光量は全ての火で共通で、ここで設定する")]
@@ -66,7 +78,7 @@ public class FireManager : MonoBehaviour
     private bool _isInitialized;
 
     /// <summary>ラジアルのMenu項目が選ばれたときに通知する（Menu画面を開く側が購読する）</summary>
-    public event System.Action OnMenuRequested;
+    public event Action OnMenuRequested;
 
     public FireInventory fireInventory => _fireInventory;
 
@@ -123,9 +135,10 @@ public class FireManager : MonoBehaviour
         HideUnownedFires();
         SelectInitialFire();
 
-        //所持している火をラジアルの項目として登録する（選択済みの火の反映もここで行う）
+        // 変更後
+        _radialMenu.Initialize();
         _radialMenuBinder = new FireRadialMenuBinder();
-        _radialMenuBinder.Initialize(_radialMenu, _typeManager, _fireInventory, this, _radialEntries);
+        _radialMenuBinder.Initialize(_radialMenu, _typeManager, _fireInventory, this, _radialSlotColors);
     }
 
     //初期装備の火を登録する。所持している色だけ登録される
@@ -157,7 +170,7 @@ public class FireManager : MonoBehaviour
 
     #region Public
     /// <summary>
-    /// 火を新しく獲得したときに呼ぶ。所持リストへ追加し、ラジアルに項目が増える
+    /// 火を新しく獲得したときに呼ぶ。所持リストへ追加し、ラジアルのその火のマスが選べるようになる
     /// </summary>
     public bool AcquireFire(FireController fire)
     {
@@ -261,7 +274,7 @@ public class FireManager : MonoBehaviour
 
     /// <summary>
     /// 焚き木に火がついたときに呼ぶ（FireManagerから）
-    /// シーンで待機している同じ色の火を、所持リストに加え、位置と形を与えて有効にする（ラジアルに項目が増える）
+    /// シーンで待機している同じ色の火を、所持リストに加え、位置と形を与えて有効にする（ラジアルのその火のマスが選べるようになる）
     /// </summary>
     public bool TryLightFire(FireColor color, FireKind kind, Vector3 position)
     {
@@ -338,7 +351,7 @@ public class FireManager : MonoBehaviour
 
         _inputHandler.Tick();            //選択中の火のマウス追従
         _darkness.Tick();                //迷子の周りの暗さの判定
-        _darkDamage.Tick(Time.deltaTime);//慈姑間のダメージ
+        _darkDamage.Tick(Time.deltaTime);//暗い間のダメージ
         _followLink.Tick();              //迷子へ追従先を渡す
         _lostChild.UpdateCombat();       //火が迷子の索敵結果を読むので、火のTickより先に更新する
         _morph.Tick();                   //木霊量・特殊木霊に応じて、進化・退化を判定する
