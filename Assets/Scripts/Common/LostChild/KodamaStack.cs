@@ -27,15 +27,11 @@ public class KodamaStack
         return _specialCounts.TryGetValue(kind,out int count) ? count : 0;
     }
 
-    ///<summary>木霊を、指定した量だけ積む(旧版のため変更してください)</summary>
-    public void Add(KodamaData data,int amount = 1)
-    {
-        Add(data.SpecialKind,amount);
-    }
+  
     /// <summary>
     /// 木霊を、種類と数で積む。種類がNoneなら通常の木霊として積む
     /// </summary>
-    public void Add(SpecialKodamaKind kind, int amount = 1)
+    public void Add(SpecialKodamaKind kind = SpecialKodamaKind.None, int amount = 1)
     {
         if(amount <= 0)
         {
@@ -54,33 +50,30 @@ public class KodamaStack
         Changed?.Invoke();
     }
 
-    public void Set(SpecialKodamaKind kind,int amount)
+    public void Set(SpecialKodamaKind kind = SpecialKodamaKind.None,int amount = 0)
     {
         int next = Mathf.Max(0, amount);
 
         if(kind == SpecialKodamaKind.None)
         {
-            if(kind == SpecialKodamaKind.None)
-            {
                 if(_normalCount == next)
                 {
                     return;
                 }
 
-                _normalCount = next;
-            }
-            else
-            {
-                if(GetSpecialCount(kind) == next)
-                {
-                    return;
-                }
-
-                _specialCounts[kind] = next;
-            }
-
-            Changed?.Invoke();
+             _normalCount = next;
         }
+        else
+        {
+            if(GetSpecialCount(kind) == next)
+            {
+                return;
+            }
+
+            _specialCounts[kind] = next;
+        }
+
+        Changed?.Invoke();
     }
 
     ///<summary>すべて空にする</summary>

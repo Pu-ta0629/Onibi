@@ -23,7 +23,16 @@ public class KodamaConsume
     /// <returns></returns>
     public bool TryConsume(SpecialKodamaKind kodamaKind = SpecialKodamaKind.None,int amount = 1)
     {
-        if(amount < 0 || _stack.NormalCount < amount || kodamaKind != SpecialKodamaKind.None)
+        if(amount < 0)
+        {
+            return false;
+        }
+
+        int current = kodamaKind == SpecialKodamaKind.None
+            ? _stack.NormalCount
+            : _stack.GetSpecialCount(kodamaKind);
+
+        if(current < amount)
         {
             return false;
         }

@@ -34,6 +34,7 @@ public class LostChildController : MonoBehaviour, IHittable,IHitTarget
     private NavFollowResult _lastResult = NavFollowResult.Following;
 
     private readonly KodamaStack _kodamaStack = new KodamaStack(0);
+    private KodamaConsume _kodamaConsume;
 
     /// <summary>迷子のライフ</summary>
     public Health life => _life;
@@ -43,6 +44,8 @@ public class LostChildController : MonoBehaviour, IHittable,IHitTarget
     public LostChild LostChild => _data;
     public BurnState Burn => null;
     public KodamaStack KodamaStack => _kodamaStack;
+
+    public KodamaConsume KodamaConsume => _kodamaConsume ??= new KodamaConsume(_kodamaStack);
 
 
     #region Initialize
@@ -204,9 +207,9 @@ public class LostChildController : MonoBehaviour, IHittable,IHitTarget
         _mover.SetCanMove(false);
     }
 
-    public void CollectKodama(KodamaData data, int amount)
+    public void CollectKodama(SpecialKodamaKind kind, int amount)
     {
-        _kodamaStack.Add(data, amount);
+        _kodamaStack.Add(kind, amount);
     }
 
     public bool TryFindWalkablePoint(Vector3 point, float maxDistance, out Vector3 result)

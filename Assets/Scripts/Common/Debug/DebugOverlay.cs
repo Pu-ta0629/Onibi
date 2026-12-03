@@ -1,21 +1,21 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// ƒfƒoƒbƒO•\¦iOnGUIjBƒ}ƒEƒX‘€ìE‘I‘ğ’†‚Ì‰ÎE–Àq‚Ì’Ç]æEŠe‰Î‚ÌŒÅ’èState‚ğ‰æ–Ê‚É•\¦‚·‚é
-/// F1‚Å•\¦^”ñ•\¦‚ğØ‚è‘Ö‚¦‚é
-/// ‚±‚ÌƒNƒ‰ƒX‚¾‚¯‚ÅŠ®Œ‹‚·‚éBƒV[ƒ“‚É’u‚©‚È‚­‚Ä‚à‹N“®‚É©“®¶¬‚³‚êA
-/// InitializeManageriTypeManager‚Ìæ“¾Œ³j/ InputManager / FireManager ‚ğƒV[ƒ“‚©‚ç’T‚µ‚ÄÚ‘±‚·‚é
-/// iInitializeManager‚©‚ç‚ÌInitializeŒÄ‚Ño‚µ‚Í•s—vj
+/// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºï¼ˆOnGUIï¼‰ã€‚ãƒã‚¦ã‚¹æ“ä½œãƒ»é¸æŠä¸­ã®ç«ãƒ»è¿·å­ã®è¿½å¾“å…ˆãƒ»å„ç«ã®å›ºå®šStateã‚’ç”»é¢ã«è¡¨ç¤ºã™ã‚‹
+/// F1ã§è¡¨ç¤ºï¼éè¡¨ç¤ºã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
+/// ã“ã®ã‚¯ãƒ©ã‚¹ã ã‘ã§å®Œçµã™ã‚‹ã€‚ã‚·ãƒ¼ãƒ³ã«ç½®ã‹ãªãã¦ã‚‚èµ·å‹•æ™‚ã«è‡ªå‹•ç”Ÿæˆã•ã‚Œã€
+/// InitializeManagerï¼ˆTypeManagerã®å–å¾—å…ƒï¼‰/ InputManager / FireManager ã‚’ã‚·ãƒ¼ãƒ³ã‹ã‚‰æ¢ã—ã¦æ¥ç¶šã™ã‚‹
+/// ï¼ˆInitializeManagerã‹ã‚‰ã®Initializeå‘¼ã³å‡ºã—ã¯ä¸è¦ï¼‰
 /// </summary>
 public class DebugOverlay : MonoBehaviour
 {
-    private const int LogMax = 8;               //‘€ìƒƒO‚Ì•\¦Œ”
-    private const float FlashSeconds = 1f;      //uXV‚³‚ê‚½v‚ğ‹­’²•\¦‚·‚éŠÔ
+    private const int LogMax = 8;               //æ“ä½œãƒ­ã‚°ã®è¡¨ç¤ºä»¶æ•°
+    private const float FlashSeconds = 1f;      //ã€Œæ›´æ–°ã•ã‚ŒãŸã€ã‚’å¼·èª¿è¡¨ç¤ºã™ã‚‹æ™‚é–“
     private const float PanelWidth = 620f;
-    private const float FindInterval = 0.5f;    //QÆ‚ª‚»‚ë‚¤‚Ü‚Å’T‚µ’¼‚·ŠÔŠu
+    private const float FindInterval = 0.5f;    //å‚ç…§ãŒãã‚ã†ã¾ã§æ¢ã—ç›´ã™é–“éš”
 
     private struct LogEntry
     {
@@ -34,16 +34,16 @@ public class DebugOverlay : MonoBehaviour
     [SerializeField] private bool _isVisible = true;
     [SerializeField, Range(10, 40)] private int _fontSize = 16;
     [SerializeField] private Vector2 _position = new Vector2(10f, 10f);
-    [Tooltip("‰Î‚ÌƒAƒCƒRƒ“Bİ’è‚Ì‚È‚¢‰Î‚ÍAF•t‚«‚ÌlŠp‚Å•\¦‚·‚éiÈ—ª‰Âj")]
+    [Tooltip("ç«ã®ã‚¢ã‚¤ã‚³ãƒ³ã€‚è¨­å®šã®ãªã„ç«ã¯ã€è‰²ä»˜ãã®å››è§’ã§è¡¨ç¤ºã™ã‚‹ï¼ˆçœç•¥å¯ï¼‰")]
     [SerializeField] private IconEntry[] _icons;
 
-    [Header("Referencesi–¢İ’è‚È‚çƒV[ƒ“‚©‚ç©“®‚Å’T‚·j")]
+    [Header("Referencesï¼ˆæœªè¨­å®šãªã‚‰ã‚·ãƒ¼ãƒ³ã‹ã‚‰è‡ªå‹•ã§æ¢ã™ï¼‰")]
     [SerializeField] private InitializeManager _initializeManager;
     [SerializeField] private InputManager _inputManager;
     [SerializeField] private FireManager _fireManager;
 
     private readonly List<LogEntry> _log = new List<LogEntry>();
-    private TypeManager _typeManager;   //ƒˆ‚ÈC#ƒNƒ‰ƒXBInitializeManager‚©‚çó‚¯æ‚é
+    private TypeManager _typeManager;   //ç´”ç²‹ãªC#ã‚¯ãƒ©ã‚¹ã€‚InitializeManagerã‹ã‚‰å—ã‘å–ã‚‹
     private GUIStyle _labelStyle;
     private GUIStyle _headerStyle;
     private float _followChangedTime = -100f;
@@ -53,7 +53,7 @@ public class DebugOverlay : MonoBehaviour
 
     #region AutoCreate
     /// <summary>
-    /// ƒV[ƒ“‚ÉDebugOverlay‚ª–³‚¯‚ê‚ÎA‹N“®‚É©“®‚Å¶¬‚·‚é
+    /// ã‚·ãƒ¼ãƒ³ã«DebugOverlayãŒç„¡ã‘ã‚Œã°ã€èµ·å‹•æ™‚ã«è‡ªå‹•ã§ç”Ÿæˆã™ã‚‹
     /// </summary>
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void AutoCreate()
@@ -83,13 +83,13 @@ public class DebugOverlay : MonoBehaviour
             _isVisible = !_isVisible;
         }
 
-        //ƒzƒC[ƒ‹‚ÍA‰ñ‚µ‚½uŠÔ‚¾‚¯’l‚ªo‚é‚Ì‚ÅƒƒO‚Éc‚·
+        //ãƒ›ã‚¤ãƒ¼ãƒ«ã¯ã€å›ã—ãŸç¬é–“ã ã‘å€¤ãŒå‡ºã‚‹ã®ã§ãƒ­ã‚°ã«æ®‹ã™
         if (Mouse.current != null)
         {
             float scrollY = Mouse.current.scroll.ReadValue().y;
             if (scrollY != 0f)
             {
-                AddLog(scrollY > 0f ? "ƒzƒC[ƒ‹ ª" : "ƒzƒC[ƒ‹ «");
+                AddLog(scrollY > 0f ? "ãƒ›ã‚¤ãƒ¼ãƒ« â†‘" : "ãƒ›ã‚¤ãƒ¼ãƒ« â†“");
             }
         }
     }
@@ -120,7 +120,7 @@ public class DebugOverlay : MonoBehaviour
     #endregion
 
     #region Connect
-    //•K—v‚ÈQÆ‚ğƒV[ƒ“‚©‚ç’T‚µ‚ÄA‘S•”‚»‚ë‚Á‚½‚çƒCƒxƒ“ƒg‚ğw“Ç‚·‚é
+    //å¿…è¦ãªå‚ç…§ã‚’ã‚·ãƒ¼ãƒ³ã‹ã‚‰æ¢ã—ã¦ã€å…¨éƒ¨ãã‚ã£ãŸã‚‰ã‚¤ãƒ™ãƒ³ãƒˆã‚’è³¼èª­ã™ã‚‹
     private void TryConnect()
     {
         if (Time.unscaledTime < _nextFindTime)
@@ -139,8 +139,8 @@ public class DebugOverlay : MonoBehaviour
             return;
         }
 
-        //TypeManager‚ÍInitializeManager.Awake‚Å¶¬‚³‚ê‚éBFireInventory‚ÍFireManager.Initialize‚Å¶¬‚³‚ê‚é
-        _typeManager = _initializeManager.typeManager;
+        //TypeManagerã¯InitializeManager.Awakeã§ç”Ÿæˆã•ã‚Œã‚‹ã€‚FireInventoryã¯FireManager.Initializeã§ç”Ÿæˆã•ã‚Œã‚‹
+        _typeManager = _initializeManager.TypeManager;
         if (_typeManager == null || _fireManager.fireInventory == null)
         {
             return;
@@ -185,55 +185,55 @@ public class DebugOverlay : MonoBehaviour
     #region Draw
     private void DrawMouse()
     {
-        GUILayout.Label("¡ ƒ}ƒEƒX‘€ìiF1‚Å•\¦Ø‘Öj", _headerStyle);
+        GUILayout.Label("â–  ãƒã‚¦ã‚¹æ“ä½œï¼ˆF1ã§è¡¨ç¤ºåˆ‡æ›¿ï¼‰", _headerStyle);
 
         Mouse mouse = Mouse.current;
         if (mouse != null)
         {
-            GUILayout.Label($"ƒ{ƒ^ƒ“ : ¶ {Dot(mouse.leftButton.isPressed)}@’† {Dot(mouse.middleButton.isPressed)}@‰E {Dot(mouse.rightButton.isPressed)}", _labelStyle);
+            GUILayout.Label($"ãƒœã‚¿ãƒ³ : å·¦ {Dot(mouse.leftButton.isPressed)}ã€€ä¸­ {Dot(mouse.middleButton.isPressed)}ã€€å³ {Dot(mouse.rightButton.isPressed)}", _labelStyle);
         }
 
-        GUILayout.Label($"ƒ‰ƒWƒAƒ‹ : {(_typeManager.IsRadialOpen ? "<color=#66FF66>ŠJ‚¢‚Ä‚¢‚é</color>" : "•Â‚¶‚Ä‚¢‚é")}", _labelStyle);
+        GUILayout.Label($"ãƒ©ã‚¸ã‚¢ãƒ« : {(_typeManager.IsRadialOpen ? "<color=#66FF66>é–‹ã„ã¦ã„ã‚‹</color>" : "é–‰ã˜ã¦ã„ã‚‹")}", _labelStyle);
 
-        string ground = _inputManager.TryGetGroundPoint(out Vector3 point) ? $"X {point.x:F1} / Z {point.z:F1}" : "‚È‚µ";
-        GUILayout.Label($"ƒ}ƒEƒXˆÊ’ui’n–Êj : {ground}", _labelStyle);
+        string ground = _inputManager.TryGetGroundPoint(out Vector3 point) ? $"X {point.x:F1} / Z {point.z:F1}" : "ãªã—";
+        GUILayout.Label($"ãƒã‚¦ã‚¹ä½ç½®ï¼ˆåœ°é¢ï¼‰ : {ground}", _labelStyle);
 
-        GUILayout.Label("‘€ìƒƒOiV‚µ‚¢‡j", _labelStyle);
+        GUILayout.Label("æ“ä½œãƒ­ã‚°ï¼ˆæ–°ã—ã„é †ï¼‰", _labelStyle);
         for (int i = _log.Count - 1; i >= 0; i--)
         {
-            GUILayout.Label($"@{Time.unscaledTime - _log[i].Time:F1}•b‘O@{_log[i].Text}", _labelStyle);
+            GUILayout.Label($"ã€€{Time.unscaledTime - _log[i].Time:F1}ç§’å‰ã€€{_log[i].Text}", _labelStyle);
         }
     }
 
     private void DrawSelectedFire()
     {
-        GUILayout.Label("¡ ‘I‘ğ’†‚Ì‰Î", _headerStyle);
-        DrawFireLine("‘I‘ğ’†", _typeManager.SelectedColor);
-        DrawFireLine("ÅŒã‚É‘I‘ğ", _typeManager.LastSelectedColor);
+        GUILayout.Label("â–  é¸æŠä¸­ã®ç«", _headerStyle);
+        DrawFireLine("é¸æŠä¸­", _typeManager.SelectedColor);
+        DrawFireLine("æœ€å¾Œã«é¸æŠ", _typeManager.LastSelectedColor);
     }
 
     private void DrawFollow()
     {
-        GUILayout.Label("¡ –Àq‚Ì’Ç]", _headerStyle);
-        DrawFireLine("’Ç]æ", _typeManager.FollowTarget);
-        GUILayout.Label($"ƒ‚[ƒh : {ModeName(_typeManager.FollowMode)}", _labelStyle);
+        GUILayout.Label("â–  è¿·å­ã®è¿½å¾“", _headerStyle);
+        DrawFireLine("è¿½å¾“å…ˆ", _typeManager.FollowTarget);
+        GUILayout.Label($"ãƒ¢ãƒ¼ãƒ‰ : {ModeName(_typeManager.FollowMode)}", _labelStyle);
 
         DarknessSensor darkness = _fireManager.darkness;
         if (darkness != null)
         {
-            string state = darkness.IsDark ? "<color=#FF6666>ˆÃ‚¢:ƒ_ƒ[ƒW</color>"
-                         : darkness.IsBright ? "<color=#FFDD66>–¾‚é‚¢:–Àq’â~</color>"
-                         : "<color=#66FF66>‚Ó‚Â‚¤</color>";
-            GUILayout.Label($"ü‚è‚ÌŒõ—Ê : {darkness.LightLevel:F1}({state})", _labelStyle);
+            string state = darkness.IsDark ? "<color=#FF6666>æš—ã„:ãƒ€ãƒ¡ãƒ¼ã‚¸</color>"
+                         : darkness.IsBright ? "<color=#FFDD66>æ˜ã‚‹ã„:è¿·å­åœæ­¢</color>"
+                         : "<color=#66FF66>ãµã¤ã†</color>";
+            GUILayout.Label($"å‘¨ã‚Šã®å…‰é‡ : {darkness.LightLevel:F1}({state})", _labelStyle);
         }
 
         bool isFlash = Time.unscaledTime - _followChangedTime < FlashSeconds;
-        GUILayout.Label($"’Ç]æ‚ÌXV : {(isFlash ? "<color=#FFFF66>XV‚³‚ê‚½!</color>" : "|")}iŒv{_followChangeCount}‰ñj", _labelStyle);
+        GUILayout.Label($"è¿½å¾“å…ˆã®æ›´æ–° : {(isFlash ? "<color=#FFFF66>æ›´æ–°ã•ã‚ŒãŸ!</color>" : "ï¼")}ï¼ˆè¨ˆ{_followChangeCount}å›ï¼‰", _labelStyle);
     }
 
     private void DrawFireStates()
     {
-        GUILayout.Label("¡ Še‰Î‚ÌState", _headerStyle);
+        GUILayout.Label("â–  å„ç«ã®State", _headerStyle);
 
         if (_fireManager.fireInventory == null)
         {
@@ -247,25 +247,25 @@ public class DebugOverlay : MonoBehaviour
             GUILayout.BeginHorizontal();
             DrawIcon(color);
             GUILayout.Label(color.ToString(), _labelStyle, GUILayout.Width(80f));
-            GUILayout.Label($"‘I‘ğ {Flag(state.IsSelected)}", _labelStyle, GUILayout.Width(90f));
-            GUILayout.Label($"ŒÅ’è {Flag(state.IsFixed)}", _labelStyle, GUILayout.Width(90f));
-            GUILayout.Label($"–¾‚é‚³ {Level(state.Brightness)}", _labelStyle, GUILayout.Width(150f));
-            GUILayout.Label(color == _typeManager.FollowTarget ? "<color=#FFFF66>„ ’Ç]æ</color>" : "", _labelStyle);
+            GUILayout.Label($"é¸æŠ {Flag(state.IsSelected)}", _labelStyle, GUILayout.Width(90f));
+            GUILayout.Label($"å›ºå®š {Flag(state.IsFixed)}", _labelStyle, GUILayout.Width(90f));
+            GUILayout.Label($"æ˜ã‚‹ã• {Level(state.Brightness)}", _labelStyle, GUILayout.Width(150f));
+            GUILayout.Label(color == _typeManager.FollowTarget ? "<color=#FFFF66>ï¼ è¿½å¾“å…ˆ</color>" : "", _labelStyle);
             GUILayout.EndHorizontal();
         }
     }
 
-    //uƒ^ƒCƒgƒ‹ : [ƒAƒCƒRƒ“] –¼‘Ov‚ğ1s‚Å•\¦‚·‚é
+    //ã€Œã‚¿ã‚¤ãƒˆãƒ« : [ã‚¢ã‚¤ã‚³ãƒ³] åå‰ã€ã‚’1è¡Œã§è¡¨ç¤ºã™ã‚‹
     private void DrawFireLine(string title, FireColor color)
     {
         GUILayout.BeginHorizontal();
         GUILayout.Label($"{title} :", _labelStyle, GUILayout.Width(100f));
         DrawIcon(color);
-        GUILayout.Label(color == FireColor.None ? "‚È‚µ" : color.ToString(), _labelStyle);
+        GUILayout.Label(color == FireColor.None ? "ãªã—" : color.ToString(), _labelStyle);
         GUILayout.EndHorizontal();
     }
 
-    //‰Î‚ÌƒAƒCƒRƒ“‚ğ•\¦‚·‚éBƒAƒCƒRƒ“‚Ìİ’è‚ª‚È‚¯‚ê‚ÎA‰Î‚ÌF‚ÌlŠp‚ğ•\¦‚·‚é
+    //ç«ã®ã‚¢ã‚¤ã‚³ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã€‚ã‚¢ã‚¤ã‚³ãƒ³ã®è¨­å®šãŒãªã‘ã‚Œã°ã€ç«ã®è‰²ã®å››è§’ã‚’è¡¨ç¤ºã™ã‚‹
     private void DrawIcon(FireColor color)
     {
         float size = _fontSize + 8f;
@@ -333,7 +333,7 @@ public class DebugOverlay : MonoBehaviour
 
     private static string Dot(bool isPressed)
     {
-        return isPressed ? "<color=#FF6666>œ</color>" : "›";
+        return isPressed ? "<color=#FF6666>â—</color>" : "â—‹";
     }
 
     private static string Flag(bool isOn)
@@ -341,11 +341,11 @@ public class DebugOverlay : MonoBehaviour
         return isOn ? "<color=#66FF66>ON</color>" : "<color=#888888>OFF</color>";
     }
 
-    //–¾‚é‚³‚ğuLv2 ¡¡ v‚ÌŒ`‚Å•\¦‚·‚é
+    //æ˜ã‚‹ã•ã‚’ã€ŒLv2 â– â– â–¡ã€ã®å½¢ã§è¡¨ç¤ºã™ã‚‹
     private static string Level(FireBrightness brightness)
     {
         int level = (int)brightness + 1;
-        string bar = new string('¡', level) + new string(' ', 3 - level);
+        string bar = new string('â– ', level) + new string('â–¡', 3 - level);
         return $"<color=#FFDD66>Lv{level} {bar}</color>";
     }
 
@@ -353,34 +353,34 @@ public class DebugOverlay : MonoBehaviour
     {
         switch (mode)
         {
-            case LostChildFollowMode.UpdateTarget: return "XV‚·‚é";
-            case LostChildFollowMode.KeepTarget: return "XV‚µ‚È‚¢i‘ÎÛŒÅ’èj";
-            default: return "‘ÎÛ‚È‚µ";
+            case LostChildFollowMode.UpdateTarget: return "éšæ™‚æ›´æ–°ã™ã‚‹";
+            case LostChildFollowMode.KeepTarget: return "æ›´æ–°ã—ãªã„ï¼ˆå¯¾è±¡å›ºå®šï¼‰";
+            default: return "å¯¾è±¡ãªã—";
         }
     }
     #endregion
 
     #region Handler
-    private void HandleLeftClick() { AddLog("¶ƒNƒŠƒbƒNiŒÅ’è^ŒÅ’è‰ğœ‚ÌØ‘Öj"); }
-    private void HandleMiddleClick() { AddLog("’†ƒNƒŠƒbƒNi’Ç]ƒ‚[ƒh‚ÌØ‘Öj"); }
-    private void HandleRightClickDown() { AddLog("‰EƒNƒŠƒbƒN‰Ÿ‰ºiƒ‰ƒWƒAƒ‹‚ğŠJ‚­j"); }
-    private void HandleRightClickUp() { AddLog("‰EƒNƒŠƒbƒN—£‚·iƒ‰ƒWƒAƒ‹‚ğ•Â‚¶‚éj"); }
+    private void HandleLeftClick() { AddLog("å·¦ã‚¯ãƒªãƒƒã‚¯ï¼ˆå›ºå®šï¼å›ºå®šè§£é™¤ã®åˆ‡æ›¿ï¼‰"); }
+    private void HandleMiddleClick() { AddLog("ä¸­ã‚¯ãƒªãƒƒã‚¯ï¼ˆè¿½å¾“ãƒ¢ãƒ¼ãƒ‰ã®åˆ‡æ›¿ï¼‰"); }
+    private void HandleRightClickDown() { AddLog("å³ã‚¯ãƒªãƒƒã‚¯æŠ¼ä¸‹ï¼ˆãƒ©ã‚¸ã‚¢ãƒ«ã‚’é–‹ãï¼‰"); }
+    private void HandleRightClickUp() { AddLog("å³ã‚¯ãƒªãƒƒã‚¯é›¢ã™ï¼ˆãƒ©ã‚¸ã‚¢ãƒ«ã‚’é–‰ã˜ã‚‹ï¼‰"); }
 
     private void HandleFollowTargetChanged(FireColor color)
     {
         _followChangedTime = Time.unscaledTime;
         _followChangeCount++;
-        AddLog($"’Ç]æ‚ğXV ¨ {color}");
+        AddLog($"è¿½å¾“å…ˆã‚’æ›´æ–° â†’ {color}");
     }
 
     private void HandleFollowModeChanged(LostChildFollowMode mode)
     {
-        AddLog($"’Ç]ƒ‚[ƒh ¨ {ModeName(mode)}");
+        AddLog($"è¿½å¾“ãƒ¢ãƒ¼ãƒ‰ â†’ {ModeName(mode)}");
     }
 
     private void HandleFireStateChanged(FireColor color, FireState state)
     {
-        AddLog($"{color} : ‘I‘ğ {(state.IsSelected ? "ON" : "OFF")} / ŒÅ’è {(state.IsFixed ? "ON" : "OFF")} / –¾‚é‚³ Lv{(int)state.Brightness + 1}");
+        AddLog($"{color} : é¸æŠ {(state.IsSelected ? "ON" : "OFF")} / å›ºå®š {(state.IsFixed ? "ON" : "OFF")} / æ˜ã‚‹ã• Lv{(int)state.Brightness + 1}");
     }
     #endregion
 }
