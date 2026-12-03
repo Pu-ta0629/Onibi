@@ -87,7 +87,7 @@ public class KodamaController : MonoBehaviour
 
         Debug.Log($"[KodamaController] Collected : {name}, amount = {amount}, position = {transform.position}");
 
-        toucher.CollectKodama(_data,amount);
+        toucher.CollectKodama(_data.StackKind,amount);
         Collected?.Invoke(this);
     }
 

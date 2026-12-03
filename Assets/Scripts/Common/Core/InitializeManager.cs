@@ -22,9 +22,8 @@ public class InitializeManager : MonoBehaviour
 
     private TypeManager _typeManager;
     private HitWorld _hitWorld;
-    private KodamaStock _kodamaStock;
+    public TypeManager TypeManager => _typeManager;
 
-    public TypeManager typeManager => _typeManager;
 
     #region UnityLifeCycle
     private void Awake()
@@ -47,7 +46,6 @@ public class InitializeManager : MonoBehaviour
         _typeManager = new TypeManager();
         _typeManager.Initialize();
         _hitWorld = new HitWorld();
-        _kodamaStock = new KodamaStock(_initialKodama);
 
         //入力→迷子→ステージ（地形・迷子の配置・敵）→火の順で初期化する
         //迷子は、ステージ内でSpawnAtで置かれるので、必ずステージより前にInitializeする
@@ -55,7 +53,7 @@ public class InitializeManager : MonoBehaviour
         _inputManager.Initialize(mainCamera);
         _lostChildController.Initialize(_hitWorld, mainCamera);
         _stageManager.Initialize(_hitWorld, _lostChildController, mainCamera);
-        _fireManager.Initialize(_typeManager, _inputManager, _lostChildController, mainCamera, _hitWorld, _kodamaStock);
+        _fireManager.Initialize(_typeManager, _inputManager, _lostChildController, mainCamera, _hitWorld, _initialKodama);
         _fireWoodManager.Initialize(_stageManager.Context?.Stage, _hitWorld, _fireManager);
         _cameraManager.Initialize(_typeManager, _fireManager, _lostChildController);
     }

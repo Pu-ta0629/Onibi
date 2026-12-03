@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Rendering;
 
 /// <summary>
 /// 火1つぶんの窓口（MonoBehaviour）。見た目（ビルボード）・Stateの反映・移動の入口を持つ
@@ -50,8 +47,8 @@ public class FireController : MonoBehaviour
     private FireState _state;
     private FireAIPermission _aiPermission;
     private SpecialKodamaKind _special = SpecialKodamaKind.None;   //この火が持つ特殊木霊
-    private KodamaStock _kodama;   //この火が持つ木霊の所持量（火ごとに別。突進の消費も、進化・退化の判定も、この量で行う）
-
+    private KodamaStack _kodamaStack;   //この火が持つ木霊の所持量（火ごとに別。突進の消費も、進化・退化の判定も、この量で行う）
+    private KodamaConsume _kodamaConsume;
     private bool _isInitialized;
 
 #if UNITY_EDITOR
@@ -84,7 +81,9 @@ public class FireController : MonoBehaviour
     public bool CanAcquireSpecialKodama => _special == SpecialKodamaKind.None;
 
     /// <summary>この火が持つ木霊（火ごとに別。InitializeCombatの前はnull）</summary>
-    public KodamaStock Kodama => _kodama;
+    public KodamaStack KodamaStack => _kodamaStack;
+
+    public bool IsDashing => _dash != null && _dash.isDashing;
 
     /// <summary>この火の特殊木霊が変わったときに通知する（FireRegistry→MorphManagerが、進化・退化の再判定に使う）</summary>
     public event Action OnSpecialKodamaChanged;
@@ -125,13 +124,14 @@ public class FireController : MonoBehaviour
             return;
         }
 
-        _kodama = new KodamaStock(initialKodama);
+        _kodamaStack = new KodamaStack(initialKodama);
+        _kodamaConsume = new KodamaConsume(_kodamaStack);
 #if UNITY_EDITOR
         //前回の再生で残った表示値を、変更と誤認しないよう、今の値で初期化する
-        _debugKodamaCount = _shownKodama = _kodama.count;
+        _debugKodamaCount = _shownKodama = _kodamaStack.NormalCount;
         _debugSpecialKodama = _shownSpecial = _special;
-#endif
-        _dash = new FireDashAttack(this, transform, _data, _mover, world, lostChild, _kodama);
+#endif                                                                              
+        _dash = new FireDashAttack(this, transform, _data, _mover, world, lostChild,_kodamaConsume);
     }
 
     /// <summary>
@@ -284,20 +284,20 @@ public class FireController : MonoBehaviour
     //変わらなければ、実際の値を表示欄へ写す
     private void SyncDebugFields()
     {
-        if (_kodama != null)
+        if (_kodamaStack != null)
         {
             _debugKodamaCount = Mathf.Max(0, _debugKodamaCount);
             int diff = _debugKodamaCount - _shownKodama;
             if (diff > 0)
             {
-                _kodama.Add(diff);
+                _kodamaStack.Add(amount: diff);
             }
             else if (diff < 0)
             {
-                _kodama.TryConsume(-diff);
+                _kodamaConsume.TryConsume(amount :-diff);
             }
 
-            _debugKodamaCount = _shownKodama = _kodama.count;
+            _debugKodamaCount = _shownKodama = _kodamaStack.NormalCount;
         }
 
         if (_debugSpecialKodama != _shownSpecial)
@@ -331,7 +331,7 @@ public class FireController : MonoBehaviour
     /// <summary>木霊の量を直接指定する（MorphManagerが、Kind指定の木霊量を反映するときに使う）</summary>
     public void SetKodamaCount(int count)
     {
-        _kodama?.Set(count);
+        _kodamaStack?.Set(amount :count);
     }
 
     /// <summary>特殊木霊を直接指定する（Noneで外す）。if you specify kind, use to MorphManaer</summary>

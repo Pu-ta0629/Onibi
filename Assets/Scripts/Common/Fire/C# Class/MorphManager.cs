@@ -39,6 +39,12 @@ public class MorphManager : IDisposable
         _dirty = false;
         for (int i = 0; i < _registry.all.Count; i++)
         {
+            FireController fire = _registry.all[i];
+            if(fire.IsDashing)
+            {
+                _dirty = true;
+                continue;
+            }
             TryMorph(_registry.all[i].Color);
         }
     }
@@ -109,7 +115,7 @@ public class MorphManager : IDisposable
         }
 
         FireState state = _typeManager.GetFireState(color);
-        FireStateData target = Resolve(fire.Kodama != null ? fire.Kodama.count : 0, fire.SpecialKodama);   //この火が持つ木霊量・特殊木霊で判定する
+        FireStateData target = Resolve(fire.KodamaStack != null ? fire.KodamaStack.NormalCount : 0, fire.SpecialKodama);   //この火が持つ木霊量・特殊木霊で判定する
         if (target == null || target.FireKind == state.Kind)
         {
             return false;

@@ -16,7 +16,7 @@ public class FireDashAttack : IDisposable
     private readonly object _owner;
     private readonly Transform _transform;
     private readonly Mover _mover;
-    private readonly KodamaStock _kodama;
+    private readonly KodamaConsume _kodamaConsume;
     private readonly HitWorld _world;
     private readonly LostChildController _lostChild;
 
@@ -38,7 +38,7 @@ public class FireDashAttack : IDisposable
     /// <param name="world">全員で共有するHitWorld</param>
     /// <param name="lostChild">索敵結果を借りる迷子</param>
     /// <param name="kodama">突進で消費する木霊</param>
-    public FireDashAttack(object owner, Transform transform, FireStateData data, Mover mover, HitWorld world, LostChildController lostChild, KodamaStock kodama)
+    public FireDashAttack(object owner, Transform transform, FireStateData data, Mover mover, HitWorld world, LostChildController lostChild, KodamaConsume kodamaConsume)
     {
         _owner = owner;
         _transform = transform;
@@ -46,7 +46,7 @@ public class FireDashAttack : IDisposable
         _mover = mover;
         _world = world;
         _lostChild = lostChild;
-        _kodama = kodama;
+        _kodamaConsume = kodamaConsume;
 
         CreateCombat();
     }
@@ -71,7 +71,7 @@ public class FireDashAttack : IDisposable
             _targetSearch.Tick(_transform.position);
         }
 
-        if (permission.CanDash && _cooldown <= 0f)
+        if (permission.CanDash && _data.CanAttack && _cooldown <= 0f)
         {
             TryBeginDash();
         }
@@ -120,7 +120,7 @@ public class FireDashAttack : IDisposable
             return;
         }
 
-        if (!_kodama.TryConsume(_data.NormalCost))
+        if (!_kodamaConsume.TryConsume(amount :_data.NormalCost))
         {
             return;
         }

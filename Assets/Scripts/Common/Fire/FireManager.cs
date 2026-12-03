@@ -41,6 +41,16 @@ public class FireManager : MonoBehaviour
     [Tooltip("迷子の周りの暗さの判定設定。暗いと迷子は追従しなくなる")]
     [SerializeField] private DarknessConfig _darknessConfig = new DarknessConfig();
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // 追加: Contextで木霊を渡すための設定（仮UIができたら外す）
+    [Header("Debug Kodama")]
+    [Tooltip("Contextで木霊を渡す先の火")]
+    [SerializeField] private FireColor _debugTargetColor = FireColor.Red;
+    [SerializeField, Min(1)] private int _debugKodamaAmount = 10;
+    [SerializeField] private SpecialKodamaKind _debugSpecialKind = SpecialKodamaKind.KitsuneKodama;
+
+#endif
+
     private TypeManager _typeManager;
     private LostChildController _lostChild;
     private FireInventory _fireInventory;
@@ -50,6 +60,7 @@ public class FireManager : MonoBehaviour
     private LostChildFollowLink _followLink;
     private FireRadialMenuBinder _radialMenuBinder;
     private MorphManager _morph;
+    private KodamaSupplier _kodamaSupplier;
     private DarknessSensor _darkness;
     private DarkDamageReaction _darkDamage;
     private bool _isInitialized;
@@ -66,9 +77,9 @@ public class FireManager : MonoBehaviour
     /// <summary>
     /// InitializeManagerから一度だけ呼ぶ。hitWorld: 全員で共有する当たり判定の世界 / kodamaStock: 火が突進で消費する木霊
     /// </summary>
-    public void Initialize(TypeManager typeManager, InputManager inputManager, LostChildController lostChild, Camera mainCamera, HitWorld hitWorld, KodamaStock kodamaStock)
+    public void Initialize(TypeManager typeManager, InputManager inputManager, LostChildController lostChild, Camera mainCamera, HitWorld hitWorld, int initialKodama)
     {
-        if (typeManager == null || inputManager == null || lostChild == null || mainCamera == null || hitWorld == null || kodamaStock == null
+        if (typeManager == null || inputManager == null || lostChild == null || mainCamera == null || hitWorld == null
             || _radialMenu == null || _lightManager == null || _effectCatalog == null || _stateCatalog == null)
         {
             //AI
@@ -79,7 +90,6 @@ public class FireManager : MonoBehaviour
                 + (lostChild == null ? "lostChild " : "")
                 + (mainCamera == null ? "mainCamera " : "")
                 + (hitWorld == null ? "hitWorld " : "")
-                + (kodamaStock == null ? "kodamaStock " : "")
                 + (_radialMenu == null ? "_radialMenu(Inspector) " : "")
                 + (_lightManager == null ? "_lightManager(Inspector) " : "")
                 + (_effectCatalog == null ? "_effectCatalog(Inspector) " : "")
@@ -101,11 +111,12 @@ public class FireManager : MonoBehaviour
         _darkDamage = new DarkDamageReaction(_lostChild, _darknessConfig);
         _darkness.AddReaction(_darkDamage);
 
-        _registry = new FireRegistry(_typeManager, _lightManager, mainCamera, hitWorld, _lostChild, kodamaStock.count, _effectCatalog);   //木霊は火ごとに持つ。kodamaStockの量は「各火が最初に持つ量」として使う
+        _registry = new FireRegistry(_typeManager, _lightManager, mainCamera, hitWorld, _lostChild,initialKodama, _effectCatalog);   //木霊は火ごとに持つ。kodamaStockの量は「各火が最初に持つ量」として使う
         _stateBinder = new FireStateBinder(_typeManager, _registry, _lightManager);
         _inputHandler = new FireInputHandler(_typeManager, inputManager, _registry);
         _followLink = new LostChildFollowLink(_typeManager, _registry, _lostChild, _darkness);
         _morph = new MorphManager(_typeManager, _registry, _stateCatalog);
+        _kodamaSupplier = new KodamaSupplier(_lostChild.KodamaStack,_lostChild.KodamaConsume);
         _isInitialized = true;
 
         RegisterInitialFires();
@@ -234,6 +245,14 @@ public class FireManager : MonoBehaviour
         return true;
     }
 
+    public int SupplyKodama(FireColor color,SpecialKodamaKind kind = SpecialKodamaKind.None, int amount = 1)
+    {
+        Debug.Log($"[FireManager] SupplyKodama : Kind{ kind}");
+        return _isInitialized && _registry.TryGet(color, out FireController fire)
+             ? _kodamaSupplier.Supply(fire, kind, amount)
+             : 0;
+    }
+
     public bool TryGetFire(FireColor color, out FireController fire)
     {
         fire = null;
@@ -338,6 +357,8 @@ public class FireManager : MonoBehaviour
     #endregion
 
     #region Debug
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
     //コンテキストメニュー（FireManagerのコンポーネントの右上「:」）で、特殊木霊の取得をテストする
     [ContextMenu("GetKitsunebi")] private void DebugGetKitsunebi() => DebugGet(SpecialKodamaKind.KitsuneKodama);
     [ContextMenu("GetKakurebi")] private void DebugGetKakurebi() => DebugGet(SpecialKodamaKind.KakureKodama);
@@ -355,7 +376,83 @@ public class FireManager : MonoBehaviour
             ? $"[FireManager] DebugGet : {_typeManager.SelectedColor} got {type}"
             : $"[FireManager] DebugGet : cannot acquire {type} (no selected fire or already has one)");
     }
-    #endregion
 
-    #endregion
+    //迷子の通常木霊を、Amountの分だけ増やす
+    [ContextMenu("LostChild AddNormal")]
+    private void DebugAddNormal()
+    {
+        if (!_isInitialized)
+        {
+            return;
+        }
+
+        _lostChild.KodamaStack.Add(SpecialKodamaKind.None, _debugKodamaAmount);
+        DebugLogKodama();
+    }
+
+    //迷子の特殊木霊を、1つ増やす
+    [ContextMenu("LostChild AddSpecial")]
+    private void DebugAddSpecial()
+    {
+        if (!_isInitialized)
+        {
+            return;
+        }
+
+        _lostChild.KodamaStack.Add(_debugSpecialKind);
+        DebugLogKodama();
+    }
+
+    //迷子の通常木霊を、対象の火へ渡す
+    [ContextMenu("Supply Normal")]
+    private void DebugSupplyNormal()
+    {
+        if (!_isInitialized)
+        {
+            return;
+        }
+
+        int supplied = SupplyKodama(_debugTargetColor, amount: _debugKodamaAmount);
+        Debug.Log($"[FireManager] DebugSupplyNormal : {_debugTargetColor} + {supplied}");
+        DebugLogKodama();
+    }
+
+    //迷子の特殊木霊を、対象の火へ渡す
+    [ContextMenu("Supply Special")]
+    private void DebugSupplySpecial()
+    {
+        if (!_isInitialized)
+        {
+            return;
+        }
+
+        int result = SupplyKodama(_debugTargetColor, _debugSpecialKind);
+        Debug.Log($"[FireManager] DebugSupplySpecial : {_debugTargetColor} {_debugSpecialKind} = {result != 0}");
+        DebugLogKodama();
+    }
+
+    //迷子と、全ての火の木霊の量をログに出す
+    [ContextMenu("Log Kodama")]
+    private void DebugLogKodama()
+    {
+        if (!_isInitialized)
+        {
+            return;
+        }
+
+        KodamaStack stack = _lostChild.KodamaStack;
+        Debug.Log($"[FireManager] LostChild : normal = {stack.NormalCount}, {_debugSpecialKind} = {stack.GetSpecialCount(_debugSpecialKind)}");
+        for (int i = 0; i < _registry.all.Count; i++)
+        {
+            FireController fire = _registry.all[i];
+            int count = fire.KodamaStack != null ? fire.KodamaStack.NormalCount : 0;
+            Debug.Log($"[FireManager] {fire.Color} : kind = {fire.Data.FireKind}, normal = {count}, special = {fire.SpecialKodama}");
+        }
+    }
+#endif
+#endregion
+
+#endregion
+
+
 }
