@@ -36,6 +36,8 @@ public class KodamaData : MasterData
     public bool IsSpecial => _isSpecial;
     public SpecialKodamaKind SpecialKind => _specialKind;
 
+    public SpecialKodamaKind StackKind => _isSpecial ? _specialKind : SpecialKodamaKind.None;
+
     public int minAmount => _minAmount;
     public int maxAmount => Mathf.Max(_minAmount, _maxAmount);
     public GameObject Prefab => _prefab;

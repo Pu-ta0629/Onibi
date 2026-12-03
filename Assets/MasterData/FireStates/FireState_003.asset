@@ -30,6 +30,7 @@ MonoBehaviour:
   _effectPrefab: {fileID: 7945986024432464922, guid: 22d4d4ca28136f6468d835930e8f63f7, type: 3}
   _kodamaCount: 100
   _requiredSpecial: 0
+  _canAttack: 1
   _normalCost: 0
   _specialCost: 0
   _normalCooldown: 0

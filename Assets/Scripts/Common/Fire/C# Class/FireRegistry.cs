@@ -1,11 +1,11 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ƒV[ƒ“ã‚Ì‰Î‚ğ“o˜^EŠÇ—‚·‚éƒˆ‚ÈC#ƒNƒ‰ƒXiu‚Ç‚Ì‰Î‚ª‘¶İ‚·‚é‚©v‚¾‚¯‚ğ’S“–‚·‚éj
-/// “o˜^‚·‚é‚Æ‚«‚ÉA‰Î‚Ì‰Šú‰»Eí“¬‚Ì€”õEEffect‚Ì¶¬ELight‚Ìæ‚è•t‚¯EÅ‰‚ÌStateii‰»’iŠKE–¾‚é‚³j‚Ì”½‰f‚ğ‚Ü‚Æ‚ß‚Äs‚¤
-/// State‚Ì•Û‚Æ•ÏX‚ÍTypeManager‚ªs‚¤B‚±‚±‚ÍState‚ğ‚½‚È‚¢
+/// ã‚·ãƒ¼ãƒ³ä¸Šã®ç«ã‚’ç™»éŒ²ãƒ»ç®¡ç†ã™ã‚‹ç´”ç²‹ãªC#ã‚¯ãƒ©ã‚¹ï¼ˆã€Œã©ã®ç«ãŒå­˜åœ¨ã™ã‚‹ã‹ã€ã ã‘ã‚’æ‹…å½“ã™ã‚‹ï¼‰
+/// ç™»éŒ²ã™ã‚‹ã¨ãã«ã€ç«ã®åˆæœŸåŒ–ãƒ»æˆ¦é—˜ã®æº–å‚™ãƒ»Effectã®ç”Ÿæˆãƒ»Lightã®å–ã‚Šä»˜ã‘ãƒ»æœ€åˆã®Stateï¼ˆé€²åŒ–æ®µéšãƒ»æ˜ã‚‹ã•ï¼‰ã®åæ˜ ã‚’ã¾ã¨ã‚ã¦è¡Œã†
+/// Stateã®ä¿æŒã¨å¤‰æ›´ã¯TypeManagerãŒè¡Œã†ã€‚ã“ã“ã¯Stateã‚’æŒãŸãªã„
 /// </summary>
 public class FireRegistry : IDisposable
 {
@@ -16,16 +16,16 @@ public class FireRegistry : IDisposable
     private readonly Camera _mainCamera;
     private readonly HitWorld _hitWorld;
     private readonly LostChildController _lostChild;
-    private readonly int _initialKodama;   //‰Î‚ªÅ‰‚É‚Â–Ø—ì‚Ì—Êi–Ø—ì‚Í‰Î‚²‚Æ‚É‚Âj
+    private readonly int _initialKodama;   //ç«ãŒæœ€åˆã«æŒã¤æœ¨éœŠã®é‡ï¼ˆæœ¨éœŠã¯ç«ã”ã¨ã«æŒã¤ï¼‰
     private readonly FireEffectCatalog _effectCatalog;
 
-    /// <summary>“o˜^Ï‚İ‚Ì‰Îi“o˜^‡jB–ˆƒtƒŒ[ƒ€‰ñ‚·‚Ì‚Ég‚¤</summary>
+    /// <summary>ç™»éŒ²æ¸ˆã¿ã®ç«ï¼ˆç™»éŒ²é †ï¼‰ã€‚æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å›ã™ã®ã«ä½¿ã†</summary>
     public IReadOnlyList<FireController> all => _list;
 
-    /// <summary>“o˜^Ï‚İ‚Ì‚Ç‚ê‚©‚Ì‰Î‚ÌA“Áê–Ø—ì‚ª•Ï‚í‚Á‚½‚Æ‚«‚É’Ê’m‚·‚éiMorphManager‚ªÄ”»’è‚Ég‚¤j</summary>
+    /// <summary>ç™»éŒ²æ¸ˆã¿ã®ã©ã‚Œã‹ã®ç«ã®ã€ç‰¹æ®Šæœ¨éœŠãŒå¤‰ã‚ã£ãŸã¨ãã«é€šçŸ¥ã™ã‚‹ï¼ˆMorphManagerãŒå†åˆ¤å®šã«ä½¿ã†ï¼‰</summary>
     public event Action OnSpecialKodamaChanged;
 
-    /// <summary>“o˜^Ï‚İ‚Ì‚Ç‚ê‚©‚Ì‰Î‚ÌA–Ø—ì—Ê‚ª•Ï‚í‚Á‚½‚Æ‚«‚É’Ê’m‚·‚éiMorphManager‚ªÄ”»’è‚Ég‚¤j</summary>
+    /// <summary>ç™»éŒ²æ¸ˆã¿ã®ã©ã‚Œã‹ã®ç«ã®ã€æœ¨éœŠé‡ãŒå¤‰ã‚ã£ãŸã¨ãã«é€šçŸ¥ã™ã‚‹ï¼ˆMorphManagerãŒå†åˆ¤å®šã«ä½¿ã†ï¼‰</summary>
     public event Action OnKodamaChanged;
 
     public FireRegistry(TypeManager typeManager, LightManager lightManager, Camera mainCamera, HitWorld hitWorld, LostChildController lostChild, int initialKodama, FireEffectCatalog effectCatalog)
@@ -41,7 +41,7 @@ public class FireRegistry : IDisposable
 
     #region Public
     /// <summary>
-    /// ‰Î‚ª“o˜^‚³‚ê‚Ä‚¢‚é‚©
+    /// ç«ãŒç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ã‹
     /// </summary>
     public bool Has(FireColor color)
     {
@@ -49,7 +49,7 @@ public class FireRegistry : IDisposable
     }
 
     /// <summary>
-    /// F‚©‚ç‰Î‚ğæ“¾‚·‚éB–¢“o˜^‚È‚çfalse
+    /// è‰²ã‹ã‚‰ç«ã‚’å–å¾—ã™ã‚‹ã€‚æœªç™»éŒ²ãªã‚‰false
     /// </summary>
     public bool TryGet(FireColor color, out FireController fire)
     {
@@ -57,7 +57,7 @@ public class FireRegistry : IDisposable
     }
 
     /// <summary>
-    /// ‰Î‚ğ“o˜^‚·‚éB‰Šú‰»Eí“¬‚Ì€”õEEffect‚Ì¶¬ELight‚Ìæ‚è•t‚¯EÅ‰‚ÌState‚Ì”½‰f‚Ü‚Å‚ğs‚¤
+    /// ç«ã‚’ç™»éŒ²ã™ã‚‹ã€‚åˆæœŸåŒ–ãƒ»æˆ¦é—˜ã®æº–å‚™ãƒ»Effectã®ç”Ÿæˆãƒ»Lightã®å–ã‚Šä»˜ã‘ãƒ»æœ€åˆã®Stateã®åæ˜ ã¾ã§ã‚’è¡Œã†
     /// </summary>
     public bool Register(FireController fire)
     {
@@ -80,17 +80,17 @@ public class FireRegistry : IDisposable
         }
 
         fire.Initialize(_mainCamera);
-        fire.InitializeCombat(_hitWorld, _lostChild, _initialKodama); //“–‚½‚è”»’èEõ“GE“Ëi‚Ì€”õi–Ø—ì‚Í‚±‚Ì‰Î‚Ì•ª‚ğì‚éj
-        fire.InitializeEffect(_effectCatalog);                         //¡‚Ìƒf[ƒ^‚ÌEffect‚ğA‰Î‚ÌF‚Åo‚·
+        fire.InitializeCombat(_hitWorld, _lostChild, _initialKodama); //å½“ãŸã‚Šåˆ¤å®šãƒ»ç´¢æ•µãƒ»çªé€²ã®æº–å‚™ï¼ˆæœ¨éœŠã¯ã“ã®ç«ã®åˆ†ã‚’ä½œã‚‹ï¼‰
+        fire.InitializeEffect(_effectCatalog);                         //ä»Šã®ãƒ‡ãƒ¼ã‚¿ã®Effectã‚’ã€ç«ã®è‰²ã§å‡ºã™
         _fires.Add(fire.Color, fire);
         _list.Add(fire);
         fire.OnSpecialKodamaChanged += HandleSpecialKodamaChanged;
-        if (fire.Kodama != null)
+        if (fire.KodamaStack != null)
         {
-            fire.Kodama.OnChanged += HandleKodamaChanged;
+            fire.KodamaStack.Changed += HandleKodamaChanged;
         }
 
-        //FireStateData‚Ìi‰»’iŠK‚Æ–¾‚é‚³ƒŒƒxƒ‹‚ğÅ‰‚ÌState‚É‚·‚éB’l‚ª•Ï‚í‚ç‚È‚­‚Ä‚à”½‰f‚³‚ê‚é‚æ‚¤AState‚ğ“Ç‚ñ‚Å’¼Ú“n‚·
+        //FireStateDataã®é€²åŒ–æ®µéšã¨æ˜ã‚‹ã•ãƒ¬ãƒ™ãƒ«ã‚’æœ€åˆã®Stateã«ã™ã‚‹ã€‚å€¤ãŒå¤‰ã‚ã‚‰ãªãã¦ã‚‚åæ˜ ã•ã‚Œã‚‹ã‚ˆã†ã€Stateã‚’èª­ã‚“ã§ç›´æ¥æ¸¡ã™
         _typeManager.SetInitialKind(fire.Color, fire.Data.FireKind);
         _typeManager.ChangeBrightness(fire.Color, fire.initialBrightness);
         FireState state = _typeManager.GetFireState(fire.Color);
@@ -101,7 +101,7 @@ public class FireRegistry : IDisposable
     }
 
     /// <summary>
-    /// Œãn––i‰Î‚Ì“Áê–Ø—ì‚Ì•ÏX’Ê’m‚Ìw“Ç‚ğŠO‚·j
+    /// å¾Œå§‹æœ«ï¼ˆç«ã®ç‰¹æ®Šæœ¨éœŠã®å¤‰æ›´é€šçŸ¥ã®è³¼èª­ã‚’å¤–ã™ï¼‰
     /// </summary>
     public void Dispose()
     {
@@ -110,15 +110,15 @@ public class FireRegistry : IDisposable
             if (_list[i] != null)
             {
                 _list[i].OnSpecialKodamaChanged -= HandleSpecialKodamaChanged;
-                if (_list[i].Kodama != null)
+                if (_list[i].KodamaStack != null)
                 {
-                    _list[i].Kodama.OnChanged -= HandleKodamaChanged;
+                    _list[i].KodamaStack.Changed -= HandleKodamaChanged;
                 }
             }
         }
     }
 
-    private void HandleKodamaChanged(int count)
+    private void HandleKodamaChanged()
     {
         OnKodamaChanged?.Invoke();
     }

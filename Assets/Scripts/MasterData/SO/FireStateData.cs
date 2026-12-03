@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(menuName = "Game/MasterData/FireState", fileName = "FireState_New")]
 public class FireStateData : MasterData
@@ -54,6 +54,10 @@ public class FireStateData : MasterData
     [SerializeField] private SpecialKodamaKind _requiredSpecial = SpecialKodamaKind.None;
 
     [Header("攻撃")]
+    [Tooltip("突進攻撃ができる形か。種火と篝火はOFF(OFFの形は、突進せず、索敵のコライダーも不要)")]
+    [SerializeField] private bool _canAttack = false;
+
+    [Header("攻撃")]
     [Tooltip("消費量(通常攻撃時に消費する木霊の量。突進攻撃)")]
     [SerializeField] private int _normalCost;
 
@@ -98,6 +102,7 @@ public class FireStateData : MasterData
     public ParticleSystem EffectPrefab => _effectPrefab;
     public int KodamaCount => _kodamaCount;
     public SpecialKodamaKind RequiredSpecial => _requiredSpecial;
+    public bool CanAttack => _canAttack;
     public int NormalCost => _normalCost;
     public int SpecialCost => _specialCost;
     public float NormalCooldown => _normalCooldown;
