@@ -5,7 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class ColliderDef
 {
-    [Tooltip("名前(Key)。")]
+    [Tooltip("名前(Key)")]
     [SerializeField] private string _key = "collider";
 
     [Tooltip("役割")]

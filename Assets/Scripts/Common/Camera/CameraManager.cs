@@ -1,6 +1,4 @@
-﻿using System.Runtime.InteropServices.WindowsRuntime;
-using Unity.Cinemachine;
-using Unity.VisualScripting;
+﻿using Unity.Cinemachine;
 using UnityEngine;
 
 /// <summary>
